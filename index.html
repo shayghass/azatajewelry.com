@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AZATA — Free and noble</title>
+<link rel="canonical" href="https://azatajewelry.com/">
+<meta name="description" content="AZATA jewellery. Free and noble. Private preview.">
+<link rel="icon" href="AZATA_favicon.svg" type="image/svg+xml">
+<link rel="icon" href="AZATA_favicon_32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="AZATA_favicon_180.png">
+<link rel="preload" href="jost-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+  @font-face{font-family:'Jost';font-style:normal;font-weight:300;font-display:swap;src:url(jost-latin-300-normal.woff2) format('woff2')}
+  @font-face{font-family:'Jost';font-style:normal;font-weight:400;font-display:swap;src:url(jost-latin-400-normal.woff2) format('woff2')}
+  @font-face{font-family:'Jost';font-style:normal;font-weight:500;font-display:swap;src:url(jost-latin-500-normal.woff2) format('woff2')}
+  :root{
+    --magenta:#AA2861; --grey:#75787B; --light:#D9D9D6; --ink:#1C1918;
+    --white:#FFFFFF; --beige:#F2EBE3; --gold:#B08D57;
+    --pad:clamp(20px,4vw,56px);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Jost',system-ui,sans-serif;font-weight:300;color:var(--ink);background:var(--white);-webkit-font-smoothing:antialiased}
+  img{display:block;width:100%;height:100%;object-fit:cover}
+  a{color:inherit;text-decoration:none}
+  .label{font-size:11px;font-weight:400;letter-spacing:.15em;text-transform:uppercase}
+  .display{font-weight:400;letter-spacing:.3em;text-transform:uppercase}
+
+  /* announcement bar: the one magenta band */
+  .bar{background:var(--magenta);color:var(--white);text-align:center;padding:9px var(--pad)}
+  .bar a{border-bottom:1px solid rgba(255,255,255,.6)}
+  .bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 18px;padding:8px var(--pad)}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+  .join{display:flex;flex-wrap:wrap;align-items:center;gap:0}
+  .join input[type=email]{font:inherit;font-size:16px;background:transparent;border:0;border-bottom:1px solid currentColor;color:inherit;padding:6px 2px;min-width:0;width:220px;outline-offset:3px}
+  .join input::placeholder{color:inherit;opacity:.7}
+  .join button{font-family:inherit;background:transparent;color:inherit;border:1px solid currentColor;padding:7px 16px;margin-left:10px;cursor:pointer;min-height:36px}
+  .join button:hover{background:var(--white);color:var(--ink)}
+  .join .msg{flex-basis:100%;font-size:13px;margin:6px 0 0;min-height:0}
+  .join .msg:empty{display:none}
+  .bar .join input[type=email]{font-size:15px;padding:3px 2px;width:190px}
+  .bar .join button{padding:4px 14px;min-height:30px}
+  .bar .join .msg{text-align:center}
+  .join.dark{margin-bottom:18px}
+  .join.dark input[type=email]{width:min(300px,60vw)}
+  .wait .fine{font-size:13px;opacity:.75;margin:0}
+  .wait .fine a{border-bottom:1px solid rgba(255,255,255,.5)}
+
+  /* header */
+  header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.96);backdrop-filter:blur(6px);
+    display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:18px var(--pad);border-bottom:1px solid var(--light)}
+  header nav{display:flex;gap:28px}
+  header nav.right{justify-content:flex-end}
+  header .logo img{width:120px;height:auto}
+  header nav a{transition:color .2s}
+  header nav a:hover{color:var(--grey)}
+
+  /* hero */
+  .hero{position:relative;height:calc(100vh - 100px);min-height:520px;max-height:1000px;background:var(--ink)}
+  .hero picture,.hero img{position:absolute;inset:0}
+  .hero img{object-position:50% 55%}
+  .hero .slide{opacity:0;transition:opacity 1.2s ease}
+  .hero .slide.on{opacity:1}
+  @media (prefers-reduced-motion:reduce){.hero .slide{transition:none}}
+  .hero .tag{position:absolute;left:var(--pad);bottom:36px;color:var(--white)}
+
+  /* section heads */
+  .head{display:flex;justify-content:space-between;align-items:baseline;padding:72px var(--pad) 28px}
+  .head h2{font-size:clamp(18px,2vw,24px)}
+
+  /* motif preview */
+  .grid4{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;padding:0 var(--pad)}
+  .tile{position:relative;aspect-ratio:4/5;background:var(--light);overflow:hidden}
+  .tile .ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+  .tile .ph svg{width:16%;height:auto;color:var(--grey)}
+  .tile .cap{position:absolute;left:16px;right:16px;bottom:14px;display:flex;justify-content:space-between}
+  .tile.photo .cap{color:var(--white)}
+  .tile img{transition:transform 1.2s ease}
+  .tile:hover img{transform:scale(1.03)}
+
+  /* split metals */
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:2px;margin-top:96px}
+  .split a{position:relative;aspect-ratio:4/5;overflow:hidden;display:block}
+  .split .cap{position:absolute;left:var(--pad);bottom:36px;color:var(--white)}
+  .split .cap h3{font-size:clamp(16px,1.6vw,20px);margin-bottom:8px}
+  .split img{transition:transform 1.2s ease}
+  .split a:hover img{transform:scale(1.03)}
+  .split video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .split .fade{position:absolute;inset:auto 0 0 0;height:35%;background:linear-gradient(0deg,rgba(28,25,24,.45),rgba(28,25,24,0))}
+
+  /* brand story */
+  .story{display:grid;grid-template-columns:minmax(0,560px);justify-content:center;padding:120px var(--pad)}
+  .story h2{font-size:clamp(20px,2.4vw,30px);margin-bottom:28px;line-height:1.5}
+  .story{text-align:center}
+  .story .wm{margin:0 auto 28px}
+  .story .wm img{display:block;width:clamp(140px,16vw,200px);height:auto;margin:0 auto}
+  .story p{font-size:16px;line-height:1.75;max-width:560px;margin-bottom:18px}
+  .story ul{list-style:none;margin-top:28px;border-top:1px solid var(--light)}
+  .story li{padding:14px 0;border-bottom:1px solid var(--light);display:flex;justify-content:space-between}
+  .story li span:last-child{color:var(--grey)}
+  .line{display:block;width:56px;height:1px;background:var(--ink);transform:rotate(-62deg);margin:0 0 36px 4px}
+
+  /* waitlist */
+  .wait{position:relative;min-height:440px;display:flex;align-items:center;color:var(--white)}
+  .wait>img{position:absolute;inset:0}
+  .wait .shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(28,25,24,.72) 0%,rgba(28,25,24,.35) 55%,rgba(28,25,24,0) 100%)}
+  .wait .box{position:relative;padding:72px var(--pad);max-width:560px}
+  .wait h2{font-size:clamp(20px,2.2vw,28px);margin-bottom:16px}
+  .wait p{font-size:15px;line-height:1.7;margin-bottom:28px;opacity:.9}
+  .btn{display:inline-block;border:1px solid var(--white);padding:15px 28px;transition:background .2s,color .2s}
+  .btn:hover{background:var(--white);color:var(--ink)}
+
+  /* footer */
+  footer{padding:80px var(--pad) 40px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:40px;align-items:start}
+  footer .mark img{width:120px;height:auto}
+  footer ul{list-style:none}
+  footer li{margin-bottom:12px;font-size:14px}
+  footer h4{margin-bottom:18px;color:var(--grey)}
+  .legal{grid-column:1/-1;display:flex;justify-content:space-between;border-top:1px solid var(--light);padding-top:24px;color:var(--grey)}
+
+  @media (max-width:860px){
+    header{grid-template-columns:auto 1fr}
+    header nav.left{display:none}
+    header .logo{justify-self:start}
+    header nav.right{gap:18px}
+    header .logo img{width:100px}
+    .hero{height:auto;min-height:0;aspect-ratio:4/5;max-height:none}
+    .grid4{grid-template-columns:1fr}
+    .split{grid-template-columns:1fr}
+    .story{padding:80px var(--pad)}
+    footer{grid-template-columns:1fr 1fr}
+    footer .mark{grid-column:1/-1}
+    .legal{flex-direction:column;gap:8px}
+    .wait .shade{background:rgba(28,25,24,.62)}
+  }
+</style>
+</head>
+<body>
+
+<div class="bar"><span class="label">Be the first to know</span>
+    <form class="join inline" data-src="bar" novalidate>
+      <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <label class="sr" for="em-bar">Email</label>
+      <input id="em-bar" type="email" name="email" placeholder="Your email" autocomplete="email" required>
+      <button type="submit" class="label">Join</button>
+      <p class="msg" role="status" aria-live="polite"></p>
+    </form>
+</div>
+
+<header>
+  <nav class="left label">
+    <a href="#gem">Motif Collection</a>
+    <a href="#story">About</a>
+  </nav>
+  <a class="logo" href="#" aria-label="AZATA home"><img src="AZATA_wordmark_black.svg" alt="AZATA"></a>
+  <nav class="right label">
+    <a href="#follow">First to know</a>
+    <a href="https://www.instagram.com/azatajewelry" target="_blank" rel="noopener">Instagram</a>
+  </nav>
+</header>
+
+<section class="hero" aria-label="AZATA">
+  <picture class="slide on">
+    <source media="(max-width:860px)" srcset="hero2-mobile.jpg">
+    <img src="hero2-desktop.jpg" alt="Woman looking over her shoulder in warm light" style="object-position:50% 40%">
+  </picture>
+  <picture class="slide">
+    <source media="(max-width:860px)" srcset="hero-mobile.jpg">
+    <img src="hero-desktop.jpg" alt="AZATA onyx five-motif necklace layered with a mother-of-pearl pendant, worn in warm window light">
+  </picture>
+  <p class="tag label">Free and noble</p>
+</section>
+
+<section id="gem">
+  <div class="head">
+    <h2 class="display">The Motif Collection</h2>
+    <span class="label" style="color:var(--grey)">Private preview</span>
+  </div>
+  <div class="grid4">
+    <div class="tile">
+      <img src="gem-necklace.jpg" alt="Five-gem necklace with medium motifs with onyx, turquoise, mother-of-pearl, lapis lazuli and malachite" loading="lazy">
+      <div class="cap label"><span>Necklace</span></div>
+    </div>
+    <div class="tile">
+      <img src="gem-pendant.jpg" alt="Large vertical gem pendant with malachite" loading="lazy">
+      <div class="cap label"><span>Pendant</span></div>
+    </div>
+    <div class="tile">
+      <img src="gem-bracelet.jpg" alt="Five-gem bracelet with the AZATA logo charm at the clasp" loading="lazy">
+      <div class="cap label"><span>Bracelet</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="split" aria-label="Metals">
+  <a href="#follow">
+    <video src="bracelet-colours.mp4" poster="bracelet-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Gem bracelet on the wrist, its stones changing through onyx, turquoise, mother-of-pearl, lapis lazuli and malachite"></video>
+  </a>
+  <a href="#follow">
+    <img src="wrist.jpg" alt="Five-gem bracelet with onyx and turquoise worn on the wrist in sunlight">
+  </a>
+</section>
+
+<section class="story" id="story">
+  <div>
+    <h2 class="wm"><img src="AZATA_wordmark_black.svg" alt="AZATA"></h2>
+    <p>Free enough to choose, noble enough not to explain.</p>
+  </div>
+</section>
+
+<section class="wait" id="follow">
+  <img src="waitlist.jpg" alt="">
+  <div class="shade"></div>
+  <div class="box">
+    <h2 class="display">The first to know</h2>
+    <p>First pieces, private previews and the stories behind them, before anyone else.</p>
+    <form class="join dark" data-src="section" novalidate>
+      <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <label class="sr" for="em-section">Email</label>
+      <input id="em-section" type="email" name="email" placeholder="Your email" autocomplete="email" required>
+      <button type="submit" class="label">Join</button>
+      <p class="msg" role="status" aria-live="polite"></p>
+    </form>
+    <p class="fine">One email when there is something worth telling. Unsubscribe anytime. <a href="https://www.instagram.com/azatajewelry" target="_blank" rel="noopener">@azatajewelry</a></p>
+  </div>
+</section>
+
+<footer>
+  <div class="mark"><img src="AZATA_logo_primary_black.svg" alt="AZATA"></div>
+  <div>
+    <h4 class="label">AZATA</h4>
+    <ul>
+      <li><a href="#gem">Motif Collection</a></li>
+      <li><a href="#story">About</a></li>
+      <li><a href="#follow">The first to know</a></li>
+    </ul>
+  </div>
+  <div>
+    <h4 class="label">Contact</h4>
+    <ul>
+      <li><a href="https://www.instagram.com/azatajewelry" target="_blank" rel="noopener">Instagram @azatajewelry</a></li>
+      <li><a href="mailto:shay@azatajewelry.com">shay@azatajewelry.com</a></li>
+      <li>Barcelona, Spain</li>
+    </ul>
+  </div>
+  <div class="legal label">
+    <span>© 2026 AZATA</span>
+    <!-- TODO before going live: add the legal notice (aviso legal) page and link it here -->
+  </div>
+</footer>
+
+<script>{const sl=[...document.querySelectorAll('.hero .slide')];let i=0;
+if(sl.length>1&&!matchMedia('(prefers-reduced-motion:reduce)').matches){setInterval(()=>{if(document.hidden)return;sl[i].classList.remove('on');i=(i+1)%sl.length;sl[i].classList.add('on')},4500)}}</script>
+<script>{
+/* AZATA CRM: paste the Google Apps Script web-app URL here */
+const ENDPOINT='';
+const ok=e=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e);
+document.querySelectorAll('form.join').forEach(f=>{f.addEventListener('submit',async ev=>{
+  ev.preventDefault();const m=f.querySelector('.msg'),em=f.email.value.trim();
+  if(f.website.value){return}
+  if(!ok(em)){m.textContent='Please enter a valid email.';return}
+  if(!ENDPOINT){m.textContent='Preview only: sign-up goes live with the site.';return}
+  const b=f.querySelector('button');b.disabled=true;
+  try{await fetch(ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/x-www-form-urlencoded'},
+    body:new URLSearchParams({email:em,source:f.dataset.src,page:location.pathname,lang:navigator.language||''})});
+    f.email.value='';m.textContent='Thank you. You will hear from us first.';
+  }catch(e){m.textContent='Something went wrong. Please try again.'}finally{b.disabled=false}
+})})}</script>
+</body>
+</html>
