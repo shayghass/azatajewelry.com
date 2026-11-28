@@ -140,6 +140,16 @@
   .pop .x{position:absolute;top:10px;right:12px;background:none;border:0;font:inherit;font-size:26px;line-height:1;cursor:pointer;color:var(--ink);width:44px;height:44px}
   .join button:focus-visible,.pop .x:focus-visible{outline:2px solid var(--magenta);outline-offset:2px}
   @media (max-width:700px){.pop .card{grid-template-columns:1fr}.pop .ph{min-height:0;height:200px}.pop .tx{padding:32px 24px}}
+  /* cookie consent */
+  .ck{position:fixed;left:16px;right:16px;bottom:16px;z-index:60;max-width:560px;background:var(--white);color:var(--ink);border:1px solid var(--light);box-shadow:0 8px 30px rgba(28,25,24,.12);padding:22px 24px;display:none}
+  .ck.on{display:block}
+  .ck p{font-size:14px;line-height:1.65;margin-bottom:16px}
+  .ck p a{text-decoration:underline}
+  .ck .row{display:flex;gap:10px;flex-wrap:wrap}
+  .ck button{font-family:inherit;flex:1 1 140px;min-height:44px;padding:10px 18px;border:1px solid var(--ink);background:var(--white);color:var(--ink);cursor:pointer}
+  .ck button.acc{background:var(--ink);color:var(--white)}
+  .ck button:focus-visible{outline:2px solid var(--magenta);outline-offset:2px}
+  .linkbtn{background:none;border:0;font:inherit;color:inherit;letter-spacing:inherit;text-transform:inherit;cursor:pointer;padding:0}
   /* footer */
   footer{padding:80px var(--pad) 40px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:40px;align-items:start}
   footer .mark img{width:120px;height:auto}
@@ -272,6 +282,14 @@
   </div>
 </div>
 
+<div class="ck" id="ck" role="region" aria-label="Cookie preferences">
+  <p>We use analytics cookies, only with your permission, to understand how our website is used and to improve it. You can accept or decline them at any time. <a href="privacy.html#cookies">Privacy Policy</a></p>
+  <div class="row">
+    <button type="button" class="label dec">Decline</button>
+    <button type="button" class="label acc">Accept</button>
+  </div>
+</div>
+
 <footer>
   <div class="mark"><img src="AZATA_logo_primary_black.svg" alt="AZATA"></div>
   <div>
@@ -293,6 +311,7 @@
   <div class="legal label">
     <span>© 2026 AZATA</span>
     <a href="privacy.html">Privacy Policy</a>
+    <button type="button" class="linkbtn" id="ck-open">Cookie settings</button>
     <!-- TODO before going live: add the legal notice (aviso legal) page and link it here -->
   </div>
 </footer>
@@ -318,7 +337,7 @@ document.querySelectorAll('form.join').forEach(f=>{f.addEventListener('submit',a
 const pop=document.getElementById('pop'),KEY='azata_popup',DAY=864e5;
 let shown=false,last=null;
 const ok=()=>{try{const v=+localStorage.getItem(KEY);return !v||Date.now()>v}catch(e){return true}};
-const open=()=>{if(shown||!ok())return;shown=true;last=document.activeElement;pop.classList.add('on');setTimeout(()=>pop.querySelector('input[type=email]').focus(),50)};
+const open=()=>{if(shown||!ok())return;if(window.azConsentPending&&window.azConsentPending()){addEventListener('azata:consent',()=>setTimeout(open,4000),{once:true});return}shown=true;last=document.activeElement;pop.classList.add('on');setTimeout(()=>pop.querySelector('input[type=email]').focus(),50)};
 const close=()=>{pop.classList.remove('on');try{localStorage.setItem(KEY,String(Date.now()+30*DAY))}catch(e){};last&&last.focus&&last.focus()};
 window.azClose=close;
 pop.querySelector('.x').addEventListener('click',close);
@@ -326,6 +345,23 @@ pop.addEventListener('click',e=>{if(e.target===pop)close()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&pop.classList.contains('on'))close()});
 setTimeout(open,9000);
 addEventListener('scroll',()=>{if(scrollY>(document.body.scrollHeight-innerHeight)*.5)open()},{passive:true});
+}</script>
+<script>{
+/* Google Analytics 4 measurement ID, e.g. 'G-XXXXXXXXXX'. Nothing loads until a visitor accepts. */
+const GA_ID='';
+const CK='azata_consent',ck=document.getElementById('ck');
+const get=()=>{try{const v=JSON.parse(localStorage.getItem(CK)||'null');return v&&Date.now()<v.until?v.choice:null}catch(e){return null}};
+const set=c=>{try{localStorage.setItem(CK,JSON.stringify({choice:c,until:Date.now()+365*864e5}))}catch(e){}};
+let loaded=false;
+const ga=()=>{if(loaded||!GA_ID)return;loaded=true;const t=document.createElement('script');t.async=true;t.src='https://www.googletagmanager.com/gtag/js?id='+GA_ID;document.head.appendChild(t);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config',GA_ID,{anonymize_ip:true})};
+const clearGA=()=>{document.cookie.split(';').map(c=>c.trim().split('=')[0]).filter(n=>/^_ga/.test(n)).forEach(n=>{['',location.hostname,'.'+location.hostname.replace(/^www\./,'')].forEach(d=>{document.cookie=n+'=; Max-Age=0; path=/'+(d?'; domain='+d:'')})})};
+const show=()=>{ck.classList.add('on')};
+const done=c=>{set(c);ck.classList.remove('on');if(c==='accepted')ga();else clearGA();window.dispatchEvent(new Event('azata:consent'))};
+ck.querySelector('.acc').addEventListener('click',()=>done('accepted'));
+ck.querySelector('.dec').addEventListener('click',()=>done('declined'));
+document.getElementById('ck-open').addEventListener('click',show);
+const c=get(); if(c==='accepted')ga(); else if(!c) show();
+window.azConsentPending=()=>!get();
 }</script>
 </body>
 </html>
