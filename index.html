@@ -266,7 +266,7 @@
         <button type="submit" class="label">Join</button>
         <p class="msg" role="status" aria-live="polite"></p>
       </form>
-      <p class="fine">By joining you agree to receive AZATA emails. Unsubscribe anytime. <a href="privacy.html">Privacy and cookies</a></p>
+      <p class="fine">By joining you agree to receive AZATA emails. Unsubscribe anytime. <a href="privacy.html">Privacy Policy</a></p>
     </div>
     <button class="x" type="button" aria-label="Close">&times;</button>
   </div>
@@ -292,7 +292,7 @@
   </div>
   <div class="legal label">
     <span>© 2026 AZATA</span>
-    <a href="privacy.html">Privacy and cookies</a>
+    <a href="privacy.html">Privacy Policy</a>
     <!-- TODO before going live: add the legal notice (aviso legal) page and link it here -->
   </div>
 </footer>
@@ -301,7 +301,7 @@
 if(sl.length>1&&!matchMedia('(prefers-reduced-motion:reduce)').matches){setInterval(()=>{if(document.hidden)return;sl[i].classList.remove('on');i=(i+1)%sl.length;sl[i].classList.add('on')},4500)}}</script>
 <script>{
 /* AZATA CRM: paste the Google Apps Script web-app URL here */
-const ENDPOINT='';
+const ENDPOINT='https://script.google.com/macros/s/AKfycbyUsA9xibPc6C5TZ2xjpndPHeOVci0pbqg4qMH_YtVQym8W_BqPg6qi3p7KdtyqolNgPg/exec';
 const ok=e=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e);
 document.querySelectorAll('form.join').forEach(f=>{f.addEventListener('submit',async ev=>{
   ev.preventDefault();const m=f.querySelector('.msg'),em=f.email.value.trim();
