@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="AZATA_favicon.svg" type="image/svg+xml">
+<link rel="icon" href="AZATA_favicon_32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="AZATA_favicon_180.png">
+<link rel="preload" href="jost-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="common.css">
+<title>The Motif Collection — AZATA</title>
+<meta name="claude:search" content="Product detail page for an AZATA Motif piece: large render, colour and stone selectors, size options and a register-interest form. Like a jewelry product configurator.">
+<meta name="description" content="The Motif Collection by AZATA. Choose the colour and the stone. Private preview.">
+<meta property="og:type" content="product"><meta property="og:site_name" content="AZATA">
+<meta property="og:title" content="The Motif Collection — AZATA">
+<meta property="og:image" content="https://azatajewelry.com/og-image.jpg">
+<style>
+  .crumbs{padding:22px var(--pad) 0;color:var(--grey)}
+  .crumbs a:hover{color:var(--ink)}
+  .pdp{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(320px,.85fr);gap:clamp(24px,4vw,72px);padding:22px var(--pad) 0;align-items:start}
+  .media{position:sticky;top:96px}
+  .media.g .stage{width:min(100%,calc((100vh - 200px) * .8))}
+  .thumbs{display:flex;gap:8px;margin-top:8px;justify-content:flex-end;flex-wrap:wrap}
+  .thumbs button{width:64px;aspect-ratio:4/5;padding:0;border:0;background:#d6d6d4 center/cover;cursor:pointer;outline:1px solid transparent;outline-offset:2px}
+  .thumbs button[aria-pressed=true]{outline-color:var(--ink)}
+  .thumbs button:focus-visible{outline:2px solid var(--magenta)}
+  [hidden]{display:none!important}
+  .stage{position:relative;aspect-ratio:4/5;width:min(100%,calc((100vh - 120px) * .8));margin-left:auto;background:#d6d6d4;overflow:hidden}
+  .stage img{position:absolute;inset:0;transition:opacity .35s ease}
+  .stage img.next{opacity:0}
+  .stage .badge{position:absolute;left:16px;bottom:14px;color:var(--grey)}
+  .panel{padding-top:8px;max-width:520px}
+  .panel .kick{color:var(--grey);margin-bottom:14px}
+  .panel h1{font-size:clamp(20px,2.2vw,28px);font-weight:400;letter-spacing:.06em;margin-bottom:6px}
+  .panel .var{font-size:16px;color:var(--grey);margin-bottom:22px}
+  .panel .desc{font-size:16px;line-height:1.7;margin-bottom:22px}
+  .opt{border-top:1px solid var(--light);padding:16px 0}
+  .opt .hd{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px}
+  .opt .hd .cur{font-size:14px;color:var(--ink);letter-spacing:.02em;text-transform:none}
+  .sw{display:flex;flex-wrap:wrap;gap:12px}
+  .sw button{width:40px;height:40px;border-radius:50%;border:0;cursor:pointer;padding:0;background-size:cover;background-position:center;
+    box-shadow:0 0 0 1px rgba(0,0,0,.14) inset;outline:1px solid transparent;outline-offset:3px;transition:outline-color .2s}
+  .sw button[aria-pressed=true]{outline-color:var(--ink)}
+  .sw button:focus-visible{outline:2px solid var(--magenta)}
+  .seg{display:flex;flex-wrap:wrap;gap:8px}
+  .seg a{border:1px solid var(--light);padding:8px 18px;font-size:14px;min-width:96px;text-align:center}
+  .seg a[aria-current=true]{border-color:var(--ink)}
+  .seg a:hover{border-color:var(--grey)}
+  .order{font-size:13px;color:var(--grey);line-height:1.6;margin-top:12px}
+  .order:empty{display:none}
+  dl.det{border-top:1px solid var(--light);padding:20px 0 4px;display:grid;grid-template-columns:auto 1fr;gap:10px 24px;font-size:14px}
+  dl.det dt{color:var(--grey)}
+  .ask{border-top:1px solid var(--light);padding:24px 0}
+  .ask h2{font-size:13px;margin-bottom:10px}
+  .ask p{font-size:14px;line-height:1.65;color:var(--grey);margin-bottom:16px}
+  .ask .join input[type=email]{flex:1 1 200px;width:auto}
+  .ask .join button{background:var(--ink);color:var(--white);border-color:var(--ink);padding:9px 20px}
+  .ask .join button:hover{background:var(--white);color:var(--ink)}
+  .fine{font-size:12px;color:var(--grey);line-height:1.6;margin-top:12px}
+  .fine a{text-decoration:underline}
+  .price{font-size:15px;letter-spacing:.04em;margin:-8px 0 20px;color:var(--ink)}
+  .buy{border-top:1px solid var(--light);padding:22px 0 8px}
+  .buy .lead{color:var(--grey);margin-bottom:14px}
+  .cta{display:block;width:100%;background:var(--ink);color:var(--white);border:1px solid var(--ink);padding:17px 20px;font-family:inherit;cursor:pointer;transition:background .25s,color .25s}
+  .cta:hover{background:var(--magenta);border-color:var(--magenta)}
+  .cta:focus-visible{outline:2px solid var(--magenta);outline-offset:3px}
+  .cta.ghost{background:none;color:var(--ink)}
+  .cta.ghost:hover{background:var(--ink);color:var(--white)}
+  .nopay{font-size:13px;color:var(--grey);margin-top:10px;text-align:center}
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:22px;padding:0;list-style:none;counter-reset:s;color:var(--grey);font-size:10px}
+  .steps li{counter-increment:s;border-top:1px solid var(--light);padding-top:8px}
+  .steps li::before{content:"0" counter(s) " ";color:var(--ink)}
+  dialog#dlg{margin:auto;border:0;padding:0;width:min(980px,94vw);max-height:92vh;background:var(--white);color:var(--ink)}
+  dialog#dlg::backdrop{background:rgba(28,25,24,.55)}
+  dialog .x{position:absolute;right:10px;top:6px;z-index:2;background:none;border:0;font-size:30px;line-height:1;cursor:pointer;color:var(--ink);padding:8px}
+  .dg{display:grid;grid-template-columns:1fr 1fr;max-height:92vh}
+  .dim{position:relative;background:#d6d6d4;aspect-ratio:4/5}
+  .dim img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .dpan{padding:36px 34px 28px;overflow:auto}
+  .dpan h2{font-size:22px;font-weight:400;letter-spacing:.05em;margin:8px 0 16px}
+  .sum{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;font-size:14px;border-top:1px solid var(--light);border-bottom:1px solid var(--light);padding:14px 0;margin-bottom:18px}
+  .sum dt{color:var(--grey)}
+  .sum .tot{font-size:17px}
+  #of label{display:block;font-size:12px;letter-spacing:.06em;color:var(--grey);margin-bottom:12px}
+  #of label span{letter-spacing:0}
+  #of input:not([type=checkbox]),#of select,#of textarea{display:block;width:100%;margin-top:5px;font:inherit;font-size:16px;color:var(--ink);background:none;border:0;border-bottom:1px solid var(--light);padding:7px 0;border-radius:0}
+  #of textarea{resize:vertical}
+  #of input:focus,#of select:focus,#of textarea:focus{outline:none;border-bottom-color:var(--ink)}
+  #of .ck2{display:flex;gap:10px;align-items:center;font-size:14px;letter-spacing:0;color:var(--ink)}
+  #of .ck2 input{width:18px;height:18px;accent-color:var(--magenta)}
+  #of .cta{margin-top:18px}
+  #of .msg{font-size:13px;color:var(--magenta);min-height:1em;margin-top:8px}
+  .done1{font-size:15px;line-height:1.7;margin-bottom:22px}
+  .tl{list-style:none;padding:0;margin:0 0 26px;border-left:1px solid var(--light)}
+  .tl li{position:relative;padding:0 0 16px 20px;font-size:14px;line-height:1.5}
+  .tl li::before{content:"";position:absolute;left:-5px;top:5px;width:9px;height:9px;border-radius:50%;background:var(--light)}
+  .tl li:first-child::before{background:var(--magenta)}
+  .tl b{display:block;font-weight:500;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+  @media (max-width:760px){.dg{grid-template-columns:1fr}.dim{aspect-ratio:auto;height:34vh}.dpan{padding:24px 20px}}
+  .more{padding:96px var(--pad) 0}
+  .more h2{font-size:13px;color:var(--grey);margin-bottom:18px}
+  .row4{display:grid;grid-template-columns:repeat(4,1fr);gap:2px}
+  .row4 a{display:block}
+  .row4 .im{aspect-ratio:4/5;background:#d6d6d4;overflow:hidden}
+  .row4 p{font-size:14px;padding:10px 4px 0}
+  .row4 span{display:block;color:var(--grey);font-size:13px;margin-top:2px}
+  @media (max-width:860px){.pdp{grid-template-columns:1fr}.media{position:relative;top:0}.thumbs{justify-content:flex-start}.stage{position:relative;top:0;width:auto;margin:0 calc(-1 * var(--pad))}.row4{grid-template-columns:1fr 1fr;gap:20px 2px}}
+
+  /* design your own: one stone per motif */
+  #lay{position:absolute;inset:0;pointer-events:none}
+  #lay img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;transition:none}
+  .pin{position:absolute;transform:translate(-50%,-50%);width:24px;height:24px;border-radius:50%;border:1px solid var(--ink);background:rgba(255,255,255,.9);font:500 11px/22px Jost,sans-serif;text-align:center;color:var(--ink);cursor:pointer;pointer-events:auto;padding:0}
+  .pin.on{background:var(--ink);color:var(--white)}
+  .slots{list-style:none;display:grid;gap:8px;margin:0;padding:0}
+  .slots li{display:flex;align-items:center;gap:12px;padding:6px 8px;border:1px solid transparent;cursor:pointer}
+  .slots li.on{border-color:var(--light);background:#faf8f6}
+  .slots .no{width:22px;height:22px;border-radius:50%;border:1px solid var(--ink);font-size:11px;line-height:20px;text-align:center;flex:none}
+  .slots li.on .no{background:var(--ink);color:var(--white)}
+  .slots .nm{font-size:14px;min-width:120px}
+  .slots .mini{display:flex;gap:6px;flex-wrap:wrap}
+  .slots .mini button{width:24px;height:24px;border-radius:50%;border:0;padding:0;cursor:pointer;background-size:cover;outline:1px solid transparent;outline-offset:2px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
+  .slots .mini button[aria-pressed=true]{outline-color:var(--ink)}
+  .presets{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+  .chip{font-family:inherit;font-size:13px;background:none;border:1px solid var(--light);border-radius:20px;padding:6px 12px;cursor:pointer;color:var(--ink)}
+  .chip:hover{border-color:var(--ink)}
+  .sw button.own{background:var(--white)!important;box-shadow:inset 0 0 0 1px var(--ink);position:relative}
+  .sw button.own::after{content:'+';position:absolute;inset:0;font:300 22px/38px Jost,sans-serif;color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="bar"><span class="label">Be the first to know</span>
+    <form class="join inline" data-src="bar" novalidate>
+      <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <label class="sr" for="em-bar">Email</label>
+      <input id="em-bar" type="email" name="email" placeholder="Your email" autocomplete="email" required>
+      <button type="submit" class="label">Join</button>
+      <p class="msg" role="status" aria-live="polite"></p>
+    </form>
+</div>
+
+<header class="hd">
+  <button class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><span></span><span></span></button>
+  <nav class="left label" aria-label="Main">
+    <div class="dd">
+      <a class="ddb" href="collection.html?c=all" aria-haspopup="true" aria-expanded="false">Jewelry</a>
+      <div class="mega">
+        <div class="col"><h5 class="label">Categories</h5>
+          <a href="collection.html?c=all#necklaces">Necklaces</a>
+          <a href="collection.html?c=all#pendants">Pendants</a>
+          <a href="collection.html?c=all#earrings">Earrings</a>
+          <a href="collection.html?c=all#bracelets">Bracelets</a>
+          <a class="all" href="collection.html?c=all">All jewelry</a>
+        </div>
+        <div class="col"><h5 class="label">Collections</h5>
+          <a href="collection.html">The Motif Collection</a>
+        </div>
+        <a class="feat" href="collection.html"><img src="gem-necklace.jpg" alt="" loading="lazy"><span>The Motif Collection</span></a>
+        <a class="feat" href="collection.html?c=motif#earrings"><img src="tile-drop.jpg" alt="" loading="lazy"><span>New: Motif earrings</span></a>
+      </div>
+    </div>
+    <div class="dd">
+      <a class="ddb" href="collection.html" aria-haspopup="true" aria-expanded="false">Collections</a>
+      <div class="mega">
+        <div class="col"><h5 class="label">Collections</h5>
+          <a href="collection.html">The Motif Collection</a>
+        </div>
+        <div class="col"><h5 class="label">How it works</h5>
+          <p>Made to order in Barcelona. Choose the plating and stones, reserve with no payment, ready in 35–40 days.</p>
+        </div>
+        <a class="feat" href="collection.html"><img src="gem-pendant.jpg" alt="" loading="lazy"><span>Motif: the lines of the AZATA mark</span></a>
+      </div>
+    </div>
+    <a href="design.html" class="hot">Design your own</a>
+    <a href="index.html#story">About</a>
+  </nav>
+  <a class="logo" href="index.html" aria-label="AZATA home"><img src="AZATA_wordmark_black.svg" alt="AZATA"></a>
+  <nav class="right label" aria-label="Secondary">
+    <a href="index.html#follow">First to know</a>
+    <a class="ig" href="https://www.instagram.com/azatajewelry" target="_blank" rel="noopener">Instagram</a>
+  </nav>
+</header>
+<div class="drawer" id="drawer" hidden>
+  <div class="dpanel" role="dialog" aria-modal="true" aria-label="Menu">
+    <button class="dx" type="button" aria-label="Close menu">&times;</button>
+    <h5 class="label">Jewelry</h5>
+    <a href="collection.html?c=all#necklaces">Necklaces</a>
+    <a href="collection.html?c=all#pendants">Pendants</a>
+    <a href="collection.html?c=all#earrings">Earrings</a>
+    <a href="collection.html?c=all#bracelets">Bracelets</a>
+    <a href="collection.html?c=all">All jewelry</a>
+    <a href="design.html" style="color:var(--magenta)">Design your own</a>
+    <h5 class="label">Collections</h5>
+    <a href="collection.html">The Motif Collection</a>
+    <h5 class="label">AZATA</h5>
+    <a href="index.html#story">About</a>
+    <a href="index.html#follow">First to know</a>
+    <a href="https://www.instagram.com/azatajewelry" target="_blank" rel="noopener">Instagram</a>
+  </div>
+</div>
+
+<main>
+  <p class="crumbs label"><a href="collection.html" id="crl">The Motif Collection</a> / <span id="crumb"></span></p>
+  <section class="pdp">
+    <div class="media"><div class="stage" id="stage"><img id="im" alt=""><img id="im2" class="next" alt="" aria-hidden="true"><img id="imB" alt="" aria-hidden="true" hidden style="transition:none"><div id="lay" hidden></div></div><div class="thumbs" id="th" hidden></div></div>
+    <div class="panel">
+      <p class="kick label">The Motif Collection</p>
+      <h1 id="nm"></h1>
+      <p class="var" id="vr"></p>
+      <p class="price" id="pr"></p>
+      <p class="desc" id="ds"></p>
+      <div id="sib"></div>
+      <div class="opt"><div class="hd"><span class="label">Plating</span><span class="cur" id="mc"></span></div><div class="sw" id="mt" role="group" aria-label="Plating"></div></div>
+      <div class="opt"><div class="hd"><span class="label" id="sl">Stone</span><span class="cur" id="sc"></span></div><div class="sw" id="st" role="group" aria-label="Stone"></div><p class="order" id="od"></p></div>
+      <div class="opt" id="oc" hidden><div class="hd"><span class="label">Your stones</span><span class="cur" id="cc"></span></div>
+        <p class="order" style="margin:0 0 12px">Pick a position, then its stone. Tap the numbers on the picture too.</p>
+        <ol class="slots" id="slots"></ol>
+        <div class="presets"><button type="button" class="chip" data-pre="mix">Signature mix</button><button type="button" class="chip" data-pre="shuffle">Surprise me</button></div></div>
+      <div class="opt" id="o2" hidden><div class="hd"><span class="label" id="sl2"></span><span class="cur" id="sc2"></span></div><div class="sw" id="st2" role="group"></div></div>
+      <div class="opt" id="o3" hidden><div class="hd"><span class="label">Pair</span><span class="cur" id="pc"></span></div><div class="seg" id="pairs" role="group" aria-label="Pair"><a href="#" data-v="match" role="button">Matching</a><a href="#" data-v="mirror" role="button">Mirrored</a></div><p class="order" id="pn"></p></div>
+      <dl class="det" id="dt"></dl>
+      <p class="fine" id="fn" style="margin:0 0 4px">Images are renders of the final design. Finished pieces may vary slightly.</p>
+      <div class="buy">
+        <p class="lead label" id="ld"></p>
+        <button type="button" class="cta label" id="reserve">Reserve this piece</button>
+        <p class="nopay">No payment now. We reply with the price and details first.</p>
+        <ol class="steps label"><li>Reserve</li><li>We confirm</li><li>Made for you</li><li>Delivered</li></ol>
+      </div>
+    </div>
+  </section>
+  <section class="more"><h2 class="label">More from the collection</h2><div class="row4" id="more"></div></section>
+</main>
+<dialog id="dlg" aria-labelledby="dh">
+  <button type="button" class="x" id="dx" aria-label="Close">×</button>
+  <div class="dg">
+    <div class="dim"><img id="dimg" alt=""><img id="dimgB" alt="" aria-hidden="true" hidden></div>
+    <div class="dpan">
+      <div id="dform">
+        <p class="label" style="color:var(--grey)">Your AZATA</p>
+        <h2 id="dh"></h2>
+        <dl class="sum" id="dsum"></dl>
+        <form id="of" novalidate>
+          <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <label>Name<input name="name" autocomplete="name" required maxlength="80"></label>
+          <label>Email<input type="email" name="email" autocomplete="email" required maxlength="120"></label>
+          <label>Country<select name="country" id="ctry" required></select></label>
+          <label>A note for us <span>(optional)</span><textarea name="note" rows="2" maxlength="400" placeholder="A date, a gift, a story behind the stones"></textarea></label>
+          <label class="ck2"><input type="checkbox" name="gift"> Gift wrap with a handwritten card</label>
+          <label class="ck2"><input type="checkbox" name="news"> Keep me informed about new AZATA pieces</label>
+          <button type="submit" class="cta label">Send my reservation</button>
+          <p class="msg" id="om" role="status" aria-live="polite"></p>
+          <p class="fine">Nothing is charged now. We use your details to answer this request. <a href="privacy.html">Privacy Policy</a></p>
+        </form>
+      </div>
+      <div id="ddone" hidden>
+        <p class="label" style="color:var(--magenta)">Reserved for you</p>
+        <h2>Thank you<span id="dname"></span>.</h2>
+        <p class="done1">Your request <strong id="dref"></strong> has reached us. We will write to you within 24 hours with the price and every detail of your piece. Once you confirm, we send a secure payment link.</p>
+        <ol class="tl"><li><b>Today</b>Reservation received</li><li><b>Within 24 hours</b>We send the price and details for your confirmation</li><li><b>35–40 days</b>Your piece is made and checked</li><li><b>Then</b>Delivered to your door</li></ol>
+        <button type="button" class="cta label ghost" id="dclose">Back to the collection</button>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<div class="ck" id="ck" role="region" aria-label="Cookie preferences">
+  <p>We use analytics cookies, only with your permission, to understand how our website is used and to improve it. You can accept or decline them at any time. <a href="privacy.html#cookies">Privacy Policy</a></p>
+  <div class="row">
+    <button type="button" class="label dec">Decline</button>
+    <button type="button" class="label acc">Accept</button>
+  </div>
+</div>
+
+<footer>
+  <div class="mark"><img src="AZATA_logo_primary_black.svg" alt="AZATA"></div>
+  <div>
+    <h4 class="label">AZATA</h4>
+    <ul>
+      <li><a href="collection.html">Motif Collection</a></li>
+      <li><a href="index.html#story">About</a></li>
+      <li><a href="index.html#follow">The first to know</a></li>
+    </ul>
+  </div>
+  <div>
+    <h4 class="label">Contact</h4>
+    <ul>
+      <li><a href="https://www.instagram.com/azatajewelry" target="_blank" rel="noopener">Instagram @azatajewelry</a></li>
+      <li><a href="mailto:shay@azatajewelry.com">shay@azatajewelry.com</a></li>
+      <li>Barcelona, Spain</li>
+    </ul>
+  </div>
+  <div class="legal label">
+    <span>© 2026 AZATA</span>
+    <a href="privacy.html">Privacy Policy</a>
+    <button type="button" class="linkbtn" id="ck-open">Cookie settings</button>
+  </div>
+</footer>
+
+<script src="products.js"></script>
+<script src="common.js"></script>
+<script src="nav.js"></script>
+<script>
+(function(){
+  const q=new URLSearchParams(location.search);
+  const p=AZ.byId(q.get('p'))||AZ.products[0];
+  let metal=AZ.metals.some(m=>m.id===q.get('c'))?q.get('c'):(p.defMetal||'r');
+  const CUST=!!p.slots, singles=p.stones.filter(s=>s!=='mix'&&s!=='plain');
+  const mixOrder=()=>p.order?AZ.orders[p.order].split(' · ').map(n=>Object.keys(AZ.stones).find(k=>AZ.stones[k].name===n)):p.slots.map((_,i)=>singles[i%singles.length]);
+  let cs=CUST?(q.get('cs')||'').split('.').filter(x=>singles.includes(x)):[]; if(CUST&&cs.length!==p.slots.length)cs=mixOrder(); let slot=0;
+  let stone=(p.stones.includes(q.get('s'))||(CUST&&q.get('s')==='custom'))?q.get('s'):p.def;
+  let stone2=p.split&&p.stones.includes(q.get('s2'))?q.get('s2'):stone;
+  let pair=p.split&&p.split.mirror&&q.get('pair')==='mirror'?'mirror':'match';
+  const $=id=>document.getElementById(id);
+  document.title=`${p.name}, ${p.variant} — AZATA`;
+  $('crumb').textContent=`${p.name}, ${p.variant}`;
+  const COL=AZ.collections[AZ.col(p)]; $('crl').textContent=COL.name; $('crl').href=AZ.col(p)==='motif'?'collection.html':'collection.html?c='+AZ.col(p);
+  document.querySelector('.panel .kick').textContent=COL.name;
+  $('nm').textContent=p.name; $('vr').textContent=p.variant; $('ds').textContent=p.text;
+  $('pr').textContent='Price on request'; $('ld').textContent=AZ.lead;
+  $('dt').innerHTML=p.details.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('');
+  $('sib').innerHTML=AZ.siblings(p).map(g=>`<div class="opt"><div class="hd"><span class="label">${g.label}</span></div><div class="seg">`+
+    g.opts.filter(o=>o.p).map(o=>`<a href="product.html?p=${o.p.id}" data-keep aria-current="${o.p.id===p.id}">${o.v}</a>`).join('')+`</div></div>`).join('');
+  document.querySelectorAll('[data-keep]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();
+    const t=AZ.byId(new URLSearchParams(a.search).get('p'));location.href=`product.html?p=${t.id}&c=${metal}&s=${t.stones.includes(stone)?stone:t.def}`}));
+  const im=$('im'),im2=$('im2'),imB=$('imB');let busy=0;
+  const stoneText=()=>p.split&&stone2!==stone?`${AZ.stones[stone].name} and ${AZ.stones[stone2].name}`:AZ.stones[stone].name;
+  const lay=$('lay');
+  const show=()=>{
+    const cust=stone==='custom';$('stage').classList.toggle('custom',cust);lay.hidden=!cust;
+    if(cust){imB.hidden=true;im.src=AZ.img(p,cs[0],metal);im.alt=`${p.name}, ${p.variant}, ${AZ.metals.find(m=>m.id===metal).name}, ${stonesTxt()}`;
+      if(lay.children.length!==p.slots.length*2)lay.innerHTML=p.slots.map((_,i)=>`<img alt="" style="-webkit-mask-image:url(${AZ.mask(p,i)});mask-image:url(${AZ.mask(p,i)})">`).join('')+p.slots.map((c,i)=>`<button type="button" class="pin" data-i="${i}" style="left:${AZ.pin(p,i)[0]}%;top:${AZ.pin(p,i)[1]}%" aria-label="Stone ${i+1}">${i+1}</button>`).join('');
+      p.slots.forEach((_,i)=>{const u=AZ.img(p,cs[i],metal);const x=lay.children[i];if(x.getAttribute('src')!==u)x.src=u});
+      lay.querySelectorAll('.pin').forEach(b=>b.classList.toggle('on',+b.dataset.i===slot));return}
+    if(p.split){
+      const a=AZ.img(p,stone,metal),b=AZ.img(p,stone2,metal),t=++busy;let n=0;
+      const go=()=>{if(++n<2||t!==busy)return;im.src=a;im.alt=`${p.name}, ${p.variant}, ${AZ.metals.find(m=>m.id===metal).name}, ${stoneText()}`;
+        imB.hidden=a===b;imB.src=b;const Y=p.split.at*100;imB.style.clipPath=p.split.axis==='y'?(pair==='mirror'?`polygon(0 ${Y}%,50% ${Y}%,50% 0,100% 0,100% ${Y}%,50% ${Y}%,50% 100%,0 100%)`:`inset(${Y}% 0 0 0)`):`inset(0 0 0 ${p.split.at*100}%)`};
+      [a,b].forEach(u=>{const x=new Image();x.onload=x.onerror=go;x.src=u});return;
+    }
+    const src=AZ.img(p,stone,metal),alt=`${p.name}, ${p.variant}, ${AZ.metals.find(m=>m.id===metal).name}, ${AZ.stones[stone].name}`;
+    if(!im.getAttribute('src')){im.src=src;im.alt=alt;return}
+    const t=++busy;const pre=new Image();pre.onload=()=>{if(t!==busy)return;im2.src=src;im2.classList.remove('next');
+      setTimeout(()=>{if(t!==busy)return;im.src=src;im.alt=alt;im2.classList.add('next')},360)};pre.src=src;
+  };
+  const sync=()=>{
+    $('mc').textContent=AZ.metals.find(m=>m.id===metal).name; $('sc').textContent=stone==='custom'?'Your own':AZ.stones[stone].name;
+    if(CUST){$('oc').hidden=stone!=='custom';$('cc').textContent=stone==='custom'?cs.map(s=>AZ.stones[s].name.split(' ')[0]).join(' · '):'';
+      $('slots').innerHTML=p.slots.map((_,i)=>`<li data-i="${i}" class="${i===slot?'on':''}"><span class="no">${i+1}</span><span class="nm">${AZ.stones[cs[i]].name}</span><span class="mini">${singles.map(s=>`<button type="button" data-s="${s}" aria-label="Stone ${i+1}: ${AZ.stones[s].name}" aria-pressed="${s===cs[i]}" style="background:${AZ.stones[s].sw};background-size:cover"></button>`).join('')}</span></li>`).join('')}
+    $('od').textContent=stone==='mix'&&p.order?AZ.orders[p.order]:'';
+    if(p.split&&p.split.mirror){$('pc').textContent=pair==='mirror'?'Mirrored':'Matching';document.querySelectorAll('#pairs a').forEach(a=>a.setAttribute('aria-current',a.dataset.v===pair));
+      $('pn').textContent=stone===stone2?'Choose two different stones to mirror the pair.':pair==='mirror'?`One earring ${AZ.stones[stone].name.toLowerCase()} above and ${AZ.stones[stone2].name.toLowerCase()} below, the other the reverse.`:'Both earrings the same.'}
+    if(p.split){$('sc2').textContent=AZ.stones[stone2].name;document.querySelectorAll('#st2 button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===stone2))}
+    document.querySelectorAll('#mt button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===metal));
+    document.querySelectorAll('#st button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===stone));
+    gal=-1; show(); thumbs(); history.replaceState(null,'',`product.html?p=${p.id}&c=${metal}&s=${stone}`+(stone==='custom'?'&cs='+cs.join('.'):'')+(p.split?`&s2=${stone2}`:'')+(p.split&&p.split.mirror&&pair==='mirror'?'&pair=mirror':''));
+  };
+  $('mt').innerHTML=AZ.metals.map(m=>`<button type="button" data-v="${m.id}" style="background:${m.sw}" aria-label="${m.name}" title="${m.name}"></button>`).join('');
+  $('st').innerHTML=p.stones.map(s=>`<button type="button" data-v="${s}" style="background:${AZ.stones[s].sw};background-size:cover" aria-label="${AZ.stones[s].name}" title="${AZ.stones[s].name}"></button>`).join('');
+  if(CUST){$('st').insertAdjacentHTML('beforeend','<button type="button" class="own" data-v="custom" aria-label="Design your own: choose each stone" title="Design your own"></button>');
+    $('slots').addEventListener('click',e=>{const li=e.target.closest('li');if(!li)return;slot=+li.dataset.i;const b=e.target.closest('button');if(b){cs[slot]=b.dataset.s;if(slot<p.slots.length-1&&e.isTrusted)slot++;}sync()});
+    lay.addEventListener('click',e=>{const b=e.target.closest('.pin');if(b){slot=+b.dataset.i;sync()}});
+    $('oc').addEventListener('click',e=>{const b=e.target.closest('[data-pre]');if(!b)return;cs=b.dataset.pre==='mix'?mixOrder():p.slots.map(()=>singles[Math.floor(Math.random()*singles.length)]);sync()});
+    if(matchMedia('(hover:none)').matches)$('stage').classList.add('touch');}
+  $('mt').addEventListener('click',e=>{const b=e.target.closest('button');if(b){metal=b.dataset.v;sync()}});
+  if(p.stones.length===1&&p.stones[0]==='plain')$('st').closest('.opt').hidden=true;
+  if(p.note)$('fn').textContent=p.note;
+  if(p.gallery)document.querySelector('.media').classList.add('g');
+  /* gallery: first thumb = chosen colour/stone, then real photos */
+  let gal=-1;
+  const thumbs=()=>{if(!p.gallery)return;$('th').hidden=false;
+    $('th').innerHTML=[AZ.img(p,stone,metal),...p.gallery.map(g=>g.replace('{m}',metal))].map((u,i)=>`<button type="button" data-i="${i-1}" style="background-image:url(${u})" aria-pressed="${i-1===gal}" aria-label="${i?'Photo '+i:'Selected colour'}"></button>`).join('')};
+  $('th').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;gal=+b.dataset.i;
+    if(gal<0){show()}else{im.src=p.gallery[gal].replace('{m}',metal);im.alt=`${p.name}, photo ${gal+1}`;imB.hidden=true}thumbs()});
+  $('st').addEventListener('click',e=>{const b=e.target.closest('button');if(b){stone=b.dataset.v;sync()}});
+  if(p.split){
+    $('sl').textContent=p.split.labels[0];$('st').setAttribute('aria-label',p.split.labels[0]);
+    $('sl2').textContent=p.split.labels[1];$('st2').setAttribute('aria-label',p.split.labels[1]);$('o2').hidden=false;
+    $('st2').innerHTML=$('st').innerHTML;
+    $('st2').addEventListener('click',e=>{const b=e.target.closest('button');if(b){stone2=b.dataset.v;sync()}});
+    if(p.split.mirror){$('o3').hidden=false;$('pairs').addEventListener('click',e=>{const a=e.target.closest('a');if(a){e.preventDefault();pair=a.dataset.v;sync()}})}
+  }
+  /* warm the cache for the other options of this piece */
+  addEventListener('load',()=>setTimeout(()=>{AZ.metals.forEach(m=>p.stones.forEach(s=>{(new Image()).src=AZ.img(p,s,m.id)}))},800));
+  /* reservation */
+  const dlg=$('dlg'),of=$('of');
+  $('ctry').innerHTML='<option value="" disabled selected>Choose</option>'+AZ.countries.map(c=>`<option>${c}</option>`).join('');
+  const stonesTxt=()=>stone==='custom'?'Your own: '+cs.map((s,i)=>`${i+1} ${AZ.stones[s].name}`).join(' · '):stone==='plain'?'None':stone==='mix'&&p.order?`Signature mix (${AZ.orders[p.order]})`:p.split&&stone2!==stone?`${p.split.labels[0]}: ${AZ.stones[stone].name} · ${p.split.labels[1]}: ${AZ.stones[stone2].name}`+(p.split.mirror?(pair==='mirror'?' · mirrored pair':' · matching pair'):''):AZ.stones[stone].name;
+  const fillDlg=()=>{
+    $('dh').textContent=`${p.name}, ${p.variant}`;
+    if(stone==='custom'){$('dimgB').hidden=true;const cv=document.createElement('canvas');cv.width=im.naturalWidth||1000;cv.height=im.naturalHeight||1250;const g=cv.getContext('2d');g.drawImage(im,0,0,cv.width,cv.height);
+      const tmp=document.createElement('canvas');tmp.width=cv.width;tmp.height=cv.height;const h=tmp.getContext('2d');
+      const ims=[...lay.querySelectorAll('img')];let left=ims.length;$('dimg').src=im.src;
+      ims.forEach((x,i)=>{const mk=new Image();mk.onload=()=>{h.globalCompositeOperation='source-over';h.clearRect(0,0,cv.width,cv.height);h.drawImage(mk,0,0,cv.width,cv.height);h.globalCompositeOperation='source-in';h.drawImage(x,0,0,cv.width,cv.height);g.drawImage(tmp,0,0);if(--left===0)try{$('dimg').src=cv.toDataURL('image/jpeg',.9)}catch(_){}};mk.src=AZ.mask(p,i)});
+      }else{$('dimg').src=im.src;}
+    if(stone!=='custom'){ $('dimgB').hidden=imB.hidden;} $('dimgB').src=imB.src; $('dimgB').style.clipPath=imB.style.clipPath;
+    $('dsum').innerHTML=[['Plating',''],['Stones',''],['Ready in',''],['Price','']]
+      .map(([a,b],i,arr)=>`<dt>${a}</dt><dd></dd>`).join('');
+    [...$('dsum').querySelectorAll('dd')].forEach((d,i)=>d.textContent=[AZ.metals.find(m=>m.id===metal).name,stonesTxt(),'35–40 days, made to order','On request, sent with our confirmation'][i]);
+  };
+  $('reserve').addEventListener('click',()=>{fillDlg();$('dform').hidden=false;$('ddone').hidden=true;dlg.showModal();});
+  if(q.get('reserve')==='1')addEventListener('load',()=>setTimeout(()=>$('reserve').click(),300));
+  const close=()=>dlg.close(); $('dx').addEventListener('click',close);
+  $('dclose').addEventListener('click',()=>{location.href='collection.html'});
+  dlg.addEventListener('click',e=>{if(e.target===dlg)close()});
+  of.addEventListener('submit',async e=>{
+    e.preventDefault();const m=$('om');
+    if(of.website.value)return;
+    const name=of.name.value.trim(),email=of.email.value.trim();
+    if(!name){m.textContent='Please add your name.';of.name.focus();return}
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){m.textContent='Please enter a valid email.';of.email.focus();return}
+    if(!of.country.value){m.textContent='Please choose your country.';of.country.focus();return}
+    const ref='AZ-'+Math.random().toString(36).slice(2,8).toUpperCase();
+    const b=of.querySelector('button');b.disabled=true;m.textContent='';
+    try{
+      await fetch('https://script.google.com/macros/s/AKfycbyUsA9xibPc6C5TZ2xjpndPHeOVci0pbqg4qMH_YtVQym8W_BqPg6qi3p7KdtyqolNgPg/exec',{method:'POST',mode:'no-cors',
+        headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({type:'order',ref,name,email,country:of.country.value,
+        piece:`${p.name}, ${p.variant}`,plating:AZ.metals.find(x=>x.id===metal).name,stones:stonesTxt(),price:'on request',
+        gift:of.gift.checked?'1':'0',news:of.news.checked?'1':'0',note:of.note.value.trim(),page:location.pathname+location.search,lang:navigator.language||''})});
+      $('dref').textContent=ref;$('dname').textContent=', '+name.split(' ')[0];
+      $('dform').hidden=true;$('ddone').hidden=false;of.reset();
+      try{if(window.gtag)gtag('event','reserve',{item_id:p.code})}catch(_){}
+    }catch(_){m.textContent='Something went wrong. Please try again, or write to shay@azatajewelry.com.'}finally{b.disabled=false}
+  });
+  const others=AZ.products.filter(x=>x.id!==p.id);
+  const pick=[...others.filter(x=>AZ.col(x)===AZ.col(p)&&x.group!==p.group),...others.filter(x=>AZ.col(x)===AZ.col(p)),...others].filter((x,i,a)=>a.findIndex(y=>y.family===x.family)===i).slice(0,4);
+  $('more').innerHTML=pick.map(x=>`<a href="product.html?p=${x.id}"><div class="im"><img src="${AZ.img(x,x.def,x.defMetal||'r')}" alt="${x.name}, ${x.variant}" loading="lazy"></div><p>${x.name}<span>${x.variant}</span></p></a>`).join('');
+  sync();
+})();
+</script>
+</body>
+</html>

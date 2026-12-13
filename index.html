@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AZATA — Jewelry with a story</title>
+<meta name="claude:search" content="AZATA jewelry homepage preview: hero images, the Motif Collection tiles, brand line and email sign-up. A luxury jewelry brand landing page in ivory, ink and magenta.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="AZATA">
 <meta property="og:title" content="AZATA — Jewelry with a story">
@@ -21,6 +22,7 @@
 <link rel="icon" href="AZATA_favicon_32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="AZATA_favicon_180.png">
 <link rel="preload" href="jost-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="common.css">
 <style>
   @font-face{font-family:'Jost';font-style:normal;font-weight:300;font-display:swap;src:url(jost-latin-300-normal.woff2) format('woff2')}
   @font-face{font-family:'Jost';font-style:normal;font-weight:400;font-display:swap;src:url(jost-latin-400-normal.woff2) format('woff2')}
@@ -84,6 +86,14 @@
   /* motif preview */
   .grid4{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;padding:0 var(--pad)}
   .tile{position:relative;aspect-ratio:4/5;background:var(--light);overflow:hidden}
+  .tile{display:block}
+  .tile.all{background:var(--ink);color:var(--white);display:flex;align-items:center;justify-content:center;text-align:center}
+  .tile.all .allin{max-width:280px;padding:24px;display:grid;gap:18px;justify-items:center}
+  .tile.all p{font-size:17px;line-height:1.6}
+  .tile.all .more-link{border-color:var(--white)}
+  .tile.all:hover{background:var(--magenta)}
+  .more-link{border-bottom:1px solid var(--ink);padding-bottom:3px}
+  .more-link:hover{color:var(--grey);border-color:var(--grey)}
   .tile .ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
   .tile .ph svg{width:16%;height:auto;color:var(--grey)}
   .tile .cap{position:absolute;left:16px;right:16px;bottom:14px;display:flex;justify-content:space-between}
@@ -174,6 +184,75 @@
     .legal{flex-direction:column;gap:8px}
     .wait .shade{background:rgba(28,25,24,.62)}
   }
+
+  /* homepage v2: categories + collection blocks */
+  .cgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;padding:0 var(--pad)}
+  .cgrid a{display:grid;gap:14px}
+  .cgrid .im{aspect-ratio:4/5;overflow:hidden;background:#d6d6d4}
+  .cgrid img{transition:transform 1.2s ease}
+  .cgrid a:hover img{transform:scale(1.03)}
+  .cgrid span{padding:0 4px}
+  .colblock{display:grid;grid-template-columns:1fr 1fr;gap:2px;padding:0 var(--pad)}
+  .colblock .feature{position:relative;display:block;overflow:hidden;min-height:100%}
+  .colblock .feature img{position:absolute;inset:0;transition:transform 1.2s ease}
+  .colblock .feature:hover img{transform:scale(1.03)}
+  .colblock .feature .fade{position:absolute;inset:auto 0 0 0;height:45%;background:linear-gradient(0deg,rgba(28,25,24,.5),rgba(28,25,24,0))}
+  .colblock .feature .cap{position:absolute;left:32px;right:32px;bottom:32px;color:var(--white);display:grid;gap:12px;justify-items:start}
+  .colblock .feature h3{font-size:clamp(18px,2vw,26px)}
+  .colblock .feature .more-link{border-color:var(--white)}
+  .quad{display:grid;grid-template-columns:1fr 1fr;gap:2px}
+  .quad .cap em{font-style:normal;color:var(--magenta)}
+  @media (max-width:860px){
+    .cgrid{grid-template-columns:1fr 1fr;gap:24px 2px}
+    .colblock{grid-template-columns:1fr}
+    .colblock .feature{aspect-ratio:4/5}
+  }
+
+  
+
+  /* design it yourself: bold banner right after the hero */
+  .dyo{background:var(--ink);color:var(--white);padding:clamp(48px,6vw,88px) var(--pad)}
+  .dyo-hd{display:flex;justify-content:space-between;align-items:flex-end;gap:24px 48px;flex-wrap:wrap;margin-bottom:clamp(28px,3.5vw,44px)}
+  .dyo-hd .label{color:#e7a3c0;margin-bottom:14px}
+  .dyo h2{font-weight:400;text-transform:uppercase;letter-spacing:.12em;font-size:clamp(30px,4.6vw,64px);line-height:1}
+  .dyo-side{display:flex;align-items:center;gap:28px;flex-wrap:wrap}
+  .dyo .sub{font-size:16px;line-height:1.6;max-width:300px;opacity:.9}
+  .dbtn{display:inline-block;background:var(--magenta);color:var(--white);padding:16px 28px;border:1px solid var(--magenta);white-space:nowrap}
+  .dbtn:hover{background:var(--white);color:var(--ink);border-color:var(--white)}
+  .dyo-cards{display:grid;grid-template-columns:repeat(5,1fr);gap:2px}
+  .dc{display:block;background:#2a2624}
+  .dc .im{aspect-ratio:4/5;overflow:hidden;background:#d6d6d4}
+  .dc img{transition:transform 1.2s ease}
+  .dc:hover img{transform:scale(1.04)}
+  .dc .t{display:grid;gap:6px;padding:16px 16px 18px}
+  .dc .t .label{color:#bdb6b0}
+  .dc .t b{font-weight:400;font-size:16px;letter-spacing:.04em}
+  .dc .t em{font-style:normal;color:var(--white);border-bottom:1px solid var(--magenta);justify-self:start;padding-bottom:3px;margin-top:6px}
+  .dc:hover .t em{color:#e7a3c0}
+  @media (max-width:960px){.dyo-cards{grid-template-columns:repeat(5,minmax(200px,1fr));overflow-x:auto;scroll-snap-type:x mandatory;margin-right:calc(-1 * var(--pad))}.dc{scroll-snap-align:start}}
+  /* homepage v4: one row of Motif pieces, then the wrist photo */
+  .row5{display:grid;grid-template-columns:repeat(5,1fr);gap:2px;padding:0 var(--pad)}
+  .row5 .cap em{font-style:normal;color:var(--magenta)}
+  @media (max-width:860px){.row5{grid-template-columns:repeat(5,62vw);overflow-x:auto;scroll-snap-type:x mandatory}.row5 .tile{scroll-snap-align:start}}
+  .colx{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(28px,5vw,80px);align-items:center;padding:96px var(--pad) 0}
+  .colx .ph{display:block;aspect-ratio:4/5;overflow:hidden}
+  .colx .ph img{object-position:50% 34%;transition:transform 1.2s ease}
+  .colx .ph:hover img{transform:scale(1.03)}
+  .colx .tx{max-width:440px;display:grid;gap:22px;justify-items:start}
+  .colx h2{font-size:clamp(18px,2vw,26px)}
+  .colx p{font-size:17px;line-height:1.7}
+  .catl{list-style:none;display:flex;flex-wrap:wrap;gap:10px 22px;padding:0;margin:0}
+  .catl a{color:var(--grey)}
+  .catl a:hover{color:var(--ink)}
+  @media (max-width:860px){.colx{grid-template-columns:1fr;padding-top:64px}}
+
+  /* sliders without a visible scrollbar; they move on their own on small screens */
+  .dyo-cards,.row5{scrollbar-width:none;-ms-overflow-style:none}
+  .dyo-cards::-webkit-scrollbar,.row5::-webkit-scrollbar{display:none}
+  .slide-wrap{position:relative}
+  .slide-wrap .edge{display:none;position:absolute;top:0;bottom:0;width:28px;pointer-events:none;z-index:2}
+  .dyo .slide-wrap .edge.r{right:calc(-1 * var(--pad));background:linear-gradient(90deg,rgba(28,25,24,0),rgba(28,25,24,.85))}
+  .slide-wrap.over .edge.r{display:block}
 </style>
 </head>
 <body>
@@ -188,17 +267,65 @@
     </form>
 </div>
 
-<header>
-  <nav class="left label">
-    <a href="#gem">Motif Collection</a>
-    <a href="#story">About</a>
+<header class="hd">
+  <button class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><span></span><span></span></button>
+  <nav class="left label" aria-label="Main">
+    <div class="dd">
+      <a class="ddb" href="collection.html?c=all" aria-haspopup="true" aria-expanded="false">Jewelry</a>
+      <div class="mega">
+        <div class="col"><h5 class="label">Categories</h5>
+          <a href="collection.html?c=all#necklaces">Necklaces</a>
+          <a href="collection.html?c=all#pendants">Pendants</a>
+          <a href="collection.html?c=all#earrings">Earrings</a>
+          <a href="collection.html?c=all#bracelets">Bracelets</a>
+          <a class="all" href="collection.html?c=all">All jewelry</a>
+        </div>
+        <div class="col"><h5 class="label">Collections</h5>
+          <a href="collection.html">The Motif Collection</a>
+        </div>
+        <a class="feat" href="collection.html"><img src="gem-necklace.jpg" alt="" loading="lazy"><span>The Motif Collection</span></a>
+        <a class="feat" href="collection.html?c=motif#earrings"><img src="tile-drop.jpg" alt="" loading="lazy"><span>New: Motif earrings</span></a>
+      </div>
+    </div>
+    <div class="dd">
+      <a class="ddb" href="collection.html" aria-haspopup="true" aria-expanded="false">Collections</a>
+      <div class="mega">
+        <div class="col"><h5 class="label">Collections</h5>
+          <a href="collection.html">The Motif Collection</a>
+        </div>
+        <div class="col"><h5 class="label">How it works</h5>
+          <p>Made to order in Barcelona. Choose the plating and stones, reserve with no payment, ready in 35–40 days.</p>
+        </div>
+        <a class="feat" href="collection.html"><img src="gem-pendant.jpg" alt="" loading="lazy"><span>Motif: the lines of the AZATA mark</span></a>
+      </div>
+    </div>
+    <a href="design.html" class="hot">Design your own</a>
+    <a href="index.html#story">About</a>
   </nav>
-  <a class="logo" href="#" aria-label="AZATA home"><img src="AZATA_wordmark_black.svg" alt="AZATA"></a>
-  <nav class="right label">
-    <a href="#follow">First to know</a>
-    <a href="https://www.instagram.com/azatajewelry" target="_blank" rel="noopener">Instagram</a>
+  <a class="logo" href="index.html" aria-label="AZATA home"><img src="AZATA_wordmark_black.svg" alt="AZATA"></a>
+  <nav class="right label" aria-label="Secondary">
+    <a href="index.html#follow">First to know</a>
+    <a class="ig" href="https://www.instagram.com/azatajewelry" target="_blank" rel="noopener">Instagram</a>
   </nav>
 </header>
+<div class="drawer" id="drawer" hidden>
+  <div class="dpanel" role="dialog" aria-modal="true" aria-label="Menu">
+    <button class="dx" type="button" aria-label="Close menu">&times;</button>
+    <h5 class="label">Jewelry</h5>
+    <a href="collection.html?c=all#necklaces">Necklaces</a>
+    <a href="collection.html?c=all#pendants">Pendants</a>
+    <a href="collection.html?c=all#earrings">Earrings</a>
+    <a href="collection.html?c=all#bracelets">Bracelets</a>
+    <a href="collection.html?c=all">All jewelry</a>
+    <a href="design.html" style="color:var(--magenta)">Design your own</a>
+    <h5 class="label">Collections</h5>
+    <a href="collection.html">The Motif Collection</a>
+    <h5 class="label">AZATA</h5>
+    <a href="index.html#story">About</a>
+    <a href="index.html#follow">First to know</a>
+    <a href="https://www.instagram.com/azatajewelry" target="_blank" rel="noopener">Instagram</a>
+  </div>
+</div>
 
 <section class="hero" aria-label="AZATA">
   <picture class="slide on">
@@ -212,32 +339,56 @@
   <p class="tag label">Jewelry with a story</p>
 </section>
 
-<section id="gem">
-  <div class="head">
-    <h2 class="display">The Motif Collection</h2>
-    <span class="label" style="color:var(--grey)">Private preview</span>
+<section class="dyo" id="design" aria-labelledby="dyo-t">
+  <div class="dyo-hd">
+    <div>
+      <p class="label">New · Made for you</p>
+      <h2 id="dyo-t">Design it yourself</h2>
+    </div>
+    <div class="dyo-side">
+      <p class="sub">Choose the piece. Choose the plating. Choose every single stone.</p>
+      <a class="dbtn label" href="design.html">Start designing</a>
+    </div>
   </div>
-  <div class="grid4">
-    <div class="tile">
-      <img src="gem-necklace.jpg" alt="Five-gem necklace with medium motifs with onyx, turquoise, mother-of-pearl, lapis lazuli and malachite" loading="lazy">
-      <div class="cap label"><span>Necklace</span></div>
-    </div>
-    <div class="tile">
-      <img src="gem-pendant.jpg" alt="Large vertical gem pendant with malachite" loading="lazy">
-      <div class="cap label"><span>Pendant</span></div>
-    </div>
-    <div class="tile">
-      <img src="gem-bracelet.jpg" alt="Five-gem bracelet with the AZATA logo charm at the clasp" loading="lazy">
-      <div class="cap label"><span>Bracelet</span></div>
-    </div>
+  <div class="slide-wrap"><span class="edge r"></span><div class="dyo-cards">
+    <a class="dc" href="design.html?p=bracelet-five-small&amp;c=y&amp;cs=lapis.mala.mop.turq.onyx">
+      <div class="im"><img src="dyo_b5s.webp" alt="Five motif bracelet in yellow gold with lapis, malachite, mother-of-pearl, turquoise and onyx" loading="lazy"></div>
+      <div class="t"><span class="label">Bracelet</span><b>5 motifs · 5 stones</b><em class="label">Design yours</em></div>
+    </a>
+    <a class="dc" href="design.html?p=necklace-five-medium&amp;c=r&amp;cs=mala.lapis.onyx.mop.turq">
+      <div class="im"><img src="dyo_n5m.webp" alt="Five motif necklace in rose gold with malachite, lapis, onyx, mother-of-pearl and turquoise" loading="lazy"></div>
+      <div class="t"><span class="label">Necklace</span><b>5 motifs · 5 stones</b><em class="label">Design yours</em></div>
+    </a>
+    <a class="dc" href="design.html?p=necklace-seven-small&amp;c=w&amp;cs=turq.mop.mala.lapis.mala.mop.turq">
+      <div class="im"><img src="dyo_n7s.webp" alt="Seven motif necklace in white gold with turquoise, mother-of-pearl, malachite and lapis" loading="lazy"></div>
+      <div class="t"><span class="label">Necklace</span><b>7 motifs · 7 stones</b><em class="label">Design yours</em></div>
+    </a>
+    <a class="dc" href="design.html?p=drop-earrings&amp;c=y&amp;cs=turq.mala&amp;pair=mirror">
+      <div class="im"><img src="dyo_edr.webp" alt="Motif drop earrings in yellow gold, mirrored pair in turquoise and malachite" loading="lazy"></div>
+      <div class="t"><span class="label">Drop earrings</span><b>Top and bottom stones</b><em class="label">Design yours</em></div>
+    </a>
+    <a class="dc" href="design.html?p=studs-small&amp;c=r&amp;cs=lapis.mop">
+      <div class="im"><img src="dyo_ess.webp" alt="Small motif studs in rose gold, lapis lazuli on one ear and mother-of-pearl on the other" loading="lazy"></div>
+      <div class="t"><span class="label">Stud earrings</span><b>A stone for each ear</b><em class="label">Design yours</em></div>
+    </a>
+  </div></div>
+</section>
+
+<section id="gem" aria-labelledby="gem-t">
+  <div class="head"><h2 class="display" id="gem-t">The Motif Collection</h2><a class="label more-link" href="collection.html">Discover the collection</a></div>
+  <div class="row5">
+    <a class="tile" href="product.html?p=pendant-large-vertical&amp;s=mala&amp;c=y"><img data-cyc="plv_mala" data-m="y" src="m_plv_mala_y.webp" alt="Large vertical motif pendant in yellow gold with malachite" loading="lazy"><div class="cap label"><span>Pendant</span></div></a>
+    <a class="tile" href="product.html?p=pendant-medium-horizontal&amp;s=lapis&amp;c=w"><img data-cyc="pmh_lapis" data-m="w" src="m_pmh_lapis_w.webp" alt="Medium horizontal motif pendant in white gold with lapis lazuli" loading="lazy"><div class="cap label"><span>Pendant</span></div></a>
+    <a class="tile" href="product.html?p=necklace-five-medium&amp;s=onyx&amp;c=r"><img data-cyc="n5m_onyx" data-m="r" src="m_n5m_onyx_r.webp" alt="Five motif necklace in rose gold with onyx" loading="lazy"><div class="cap label"><span>Necklace</span></div></a>
+    <a class="tile" href="product.html?p=bracelet-five-medium&amp;s=turq&amp;c=y"><img data-cyc="b5m_turq" data-m="y" src="m_b5m_turq_y.webp" alt="Five motif bracelet in yellow gold with turquoise" loading="lazy"><div class="cap label"><span>Bracelet</span></div></a>
+    <a class="tile" href="product.html?p=studs-medium&amp;s=mala&amp;c=w"><img data-cyc="esm_mala" data-m="w" src="m_esm_mala_w.webp" alt="Medium motif studs in white gold with malachite" loading="lazy"><div class="cap label"><span>Studs</span><em>New</em></div></a>
   </div>
 </section>
 
-<section class="split single" aria-label="Motif bracelet">
-  <a href="#follow">
-    <img src="wrist.jpg" alt="Five-gem bracelet with onyx and turquoise worn on the wrist in sunlight">
-  </a>
+<section class="split single" aria-label="Motif bracelet worn">
+  <a href="collection.html"><img src="wrist.jpg" alt="Five motif bracelet with onyx and turquoise worn on the wrist in sunlight" loading="lazy"></a>
 </section>
+<!-- Orchid Collection block (mirrored layout) goes here once its picture is approved -->
 
 <section class="story" id="story">
   <div>
@@ -295,7 +446,7 @@
   <div>
     <h4 class="label">AZATA</h4>
     <ul>
-      <li><a href="#gem">Motif Collection</a></li>
+      <li><a href="collection.html">Motif Collection</a></li>
       <li><a href="#story">About</a></li>
       <li><a href="#follow">The first to know</a></li>
     </ul>
@@ -363,5 +514,17 @@ document.getElementById('ck-open').addEventListener('click',show);
 const c=get(); if(c==='accepted')ga(); else if(!c) show();
 window.azConsentPending=()=>!get();
 }</script>
+<script>{/* hover colour cycle on the Motif row: runs through the three platings */
+if(matchMedia('(hover:hover)').matches)document.querySelectorAll('img[data-cyc]').forEach(im=>{const a=im.closest('a'),k=im.dataset.cyc,home=im.dataset.m,ord=['y','r','w'];let t=null,i=ord.indexOf(home);
+  a.addEventListener('mouseenter',()=>{ord.forEach(m=>{(new Image()).src=`m_${k}_${m}.webp`});t=setInterval(()=>{i=(i+1)%3;im.style.transition='opacity .18s';im.style.opacity=.2;setTimeout(()=>{im.src=`m_${k}_${ord[i]}.webp`;im.style.opacity=1},180)},1100)});
+  a.addEventListener('mouseleave',()=>{clearInterval(t);i=ord.indexOf(home);im.src=`m_${k}_${home}.webp`;im.style.opacity=1})})}</script>
+<script>{/* auto-advance horizontal rows when they overflow (phones / narrow windows); pause while touched or hovered */
+document.querySelectorAll('.dyo-cards,.row5').forEach(row=>{let hold=0,tm;
+  const over=()=>row.scrollWidth>row.clientWidth+4;const wrap=row.closest('.slide-wrap');
+  const upd=()=>{if(wrap)wrap.classList.toggle('over',over())};upd();addEventListener('resize',upd);
+  ['pointerdown','touchstart','mouseenter'].forEach(e=>row.addEventListener(e,()=>{hold=Date.now()+6000},{passive:true}));
+  setInterval(()=>{if(!over()||Date.now()<hold||document.hidden)return;const c=row.firstElementChild;if(!c)return;const w=c.getBoundingClientRect().width+2;
+    const end=row.scrollLeft+row.clientWidth>=row.scrollWidth-4;row.scrollTo({left:end?0:row.scrollLeft+w,behavior:'smooth'})},3200);});}</script>
+<script src="nav.js"></script>
 </body>
 </html>

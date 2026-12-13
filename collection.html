@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="AZATA_favicon.svg" type="image/svg+xml">
+<link rel="icon" href="AZATA_favicon_32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="AZATA_favicon_180.png">
+<link rel="preload" href="jost-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="common.css">
+<title>The Motif Collection — AZATA</title>
+<meta name="claude:search" content="Collection page listing AZATA Motif jewelry: pendants, necklaces, bracelets and earrings as rendered product cards with filter tabs. Like a jewelry e-shop category page.">
+<meta name="description" content="The Motif Collection by AZATA: pendants, necklaces, bracelets and earrings. Private preview.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="AZATA">
+<meta property="og:title" content="The Motif Collection — AZATA">
+<meta property="og:description" content="Pendants, necklaces, bracelets and earrings. Private preview.">
+<meta property="og:url" content="https://azatajewelry.com/collection.html">
+<meta property="og:image" content="https://azatajewelry.com/og-image.jpg">
+
+<style>
+  .intro{padding:72px var(--pad) 8px;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+  .intro h1{font-size:clamp(20px,2.4vw,30px);margin-bottom:14px}
+  .intro p{font-size:16px;line-height:1.7;max-width:520px;color:var(--ink)}
+  .tabs{display:flex;gap:26px;flex-wrap:wrap}
+  .tabs button{font-family:inherit;background:none;border:0;border-bottom:1px solid transparent;padding:6px 0;cursor:pointer;color:var(--grey)}
+  .tabs button[aria-pressed=true]{color:var(--ink);border-bottom-color:var(--ink)}
+  .tabs button:focus-visible{outline:2px solid var(--magenta);outline-offset:3px}
+  .grp{padding:48px var(--pad) 0}
+  .grp h2{font-size:13px;margin-bottom:18px;color:var(--grey)}
+  .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:28px 2px}
+  @media (max-width:1100px){.cards{grid-template-columns:repeat(3,1fr)}}
+  .card a{display:block}
+  .card .im{position:relative;aspect-ratio:4/5;background:#d6d6d4;overflow:hidden}
+  .card .im img{transition:transform 1.2s ease,opacity .4s}
+  .card a:hover .im img{transform:scale(1.03)}
+  .card .tx{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:14px 4px 0}
+  .card h3{font-size:15px;font-weight:400;letter-spacing:.04em}
+  .card .v{font-size:14px;color:var(--grey);margin-top:4px}
+  [hidden]{display:none!important}
+  .card.soon .im{background:var(--ink);color:var(--white);display:flex;align-items:center;justify-content:center}
+  .card.soon .sin{padding:28px;display:grid;gap:16px;max-width:300px}
+  .card.soon ul{list-style:none;padding:0;margin:0;display:grid;gap:10px;font-size:15px;line-height:1.5}
+  .card.soon a{border-bottom:1px solid var(--white);justify-self:start;padding-bottom:3px}
+  .card .pz{font-size:14px;margin-top:6px;color:var(--ink)}
+  .dots{display:flex;gap:6px;padding-top:4px}
+  .dots button{width:16px;height:16px;border-radius:50%;border:0;padding:0;cursor:pointer;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15);outline-offset:2px}
+  .dots button[aria-pressed=true]{box-shadow:0 0 0 1px var(--white),0 0 0 2px var(--ink)}
+  .card .tx>a{display:block;flex:1}
+  .grp h2 .n{color:var(--light);margin-left:6px}
+  .fbar{display:flex;flex-wrap:wrap;gap:14px 40px;padding:28px var(--pad) 0;border-bottom:1px solid var(--light);padding-bottom:20px;margin:0 var(--pad);padding-left:0;padding-right:0}
+  .fg{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+  .fg .label{color:var(--grey);margin-right:6px}
+  .fg .sw{width:22px;height:22px;border-radius:50%;border:0;cursor:pointer;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}
+  .fg .sw[aria-pressed=true]{box-shadow:0 0 0 2px var(--white),0 0 0 3px var(--ink)}
+  .chip{font-family:inherit;font-size:13px;background:none;border:1px solid var(--light);border-radius:20px;padding:6px 12px;cursor:pointer;display:inline-flex;align-items:center;gap:7px;color:var(--ink)}
+  .chip i{width:12px;height:12px;border-radius:50%;display:inline-block}
+  .chip[aria-pressed=true]{border-color:var(--ink)}
+  .note{padding:56px var(--pad) 0;color:var(--grey);font-size:13px}
+  @media (max-width:860px){.cards{grid-template-columns:1fr 1fr;gap:24px 2px}.card h3{font-size:14px}.card .tx{flex-direction:column;gap:8px}.fbar{gap:12px}}
+</style>
+</head>
+<body>
+<div class="bar"><span class="label">Be the first to know</span>
+    <form class="join inline" data-src="bar" novalidate>
+      <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <label class="sr" for="em-bar">Email</label>
+      <input id="em-bar" type="email" name="email" placeholder="Your email" autocomplete="email" required>
+      <button type="submit" class="label">Join</button>
+      <p class="msg" role="status" aria-live="polite"></p>
+    </form>
+</div>
+
+<header class="hd">
+  <button class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><span></span><span></span></button>
+  <nav class="left label" aria-label="Main">
+    <div class="dd">
+      <a class="ddb" href="collection.html?c=all" aria-haspopup="true" aria-expanded="false">Jewelry</a>
+      <div class="mega">
+        <div class="col"><h5 class="label">Categories</h5>
+          <a href="collection.html?c=all#necklaces">Necklaces</a>
+          <a href="collection.html?c=all#pendants">Pendants</a>
+          <a href="collection.html?c=all#earrings">Earrings</a>
+          <a href="collection.html?c=all#bracelets">Bracelets</a>
+          <a class="all" href="collection.html?c=all">All jewelry</a>
+        </div>
+        <div class="col"><h5 class="label">Collections</h5>
+          <a href="collection.html">The Motif Collection</a>
+        </div>
+        <a class="feat" href="collection.html"><img src="gem-necklace.jpg" alt="" loading="lazy"><span>The Motif Collection</span></a>
+        <a class="feat" href="collection.html?c=motif#earrings"><img src="tile-drop.jpg" alt="" loading="lazy"><span>New: Motif earrings</span></a>
+      </div>
+    </div>
+    <div class="dd">
+      <a class="ddb" href="collection.html" aria-haspopup="true" aria-expanded="false">Collections</a>
+      <div class="mega">
+        <div class="col"><h5 class="label">Collections</h5>
+          <a href="collection.html">The Motif Collection</a>
+        </div>
+        <div class="col"><h5 class="label">How it works</h5>
+          <p>Made to order in Barcelona. Choose the plating and stones, reserve with no payment, ready in 35–40 days.</p>
+        </div>
+        <a class="feat" href="collection.html"><img src="gem-pendant.jpg" alt="" loading="lazy"><span>Motif: the lines of the AZATA mark</span></a>
+      </div>
+    </div>
+    <a href="design.html" class="hot">Design your own</a>
+    <a href="index.html#story">About</a>
+  </nav>
+  <a class="logo" href="index.html" aria-label="AZATA home"><img src="AZATA_wordmark_black.svg" alt="AZATA"></a>
+  <nav class="right label" aria-label="Secondary">
+    <a href="index.html#follow">First to know</a>
+    <a class="ig" href="https://www.instagram.com/azatajewelry" target="_blank" rel="noopener">Instagram</a>
+  </nav>
+</header>
+<div class="drawer" id="drawer" hidden>
+  <div class="dpanel" role="dialog" aria-modal="true" aria-label="Menu">
+    <button class="dx" type="button" aria-label="Close menu">&times;</button>
+    <h5 class="label">Jewelry</h5>
+    <a href="collection.html?c=all#necklaces">Necklaces</a>
+    <a href="collection.html?c=all#pendants">Pendants</a>
+    <a href="collection.html?c=all#earrings">Earrings</a>
+    <a href="collection.html?c=all#bracelets">Bracelets</a>
+    <a href="collection.html?c=all">All jewelry</a>
+    <a href="design.html" style="color:var(--magenta)">Design your own</a>
+    <h5 class="label">Collections</h5>
+    <a href="collection.html">The Motif Collection</a>
+    <h5 class="label">AZATA</h5>
+    <a href="index.html#story">About</a>
+    <a href="index.html#follow">First to know</a>
+    <a href="https://www.instagram.com/azatajewelry" target="_blank" rel="noopener">Instagram</a>
+  </div>
+</div>
+
+<main>
+  <section class="intro">
+    <div>
+      <p class="label" id="ck2" style="color:var(--grey);margin-bottom:14px"></p>
+      <h1 class="display" id="ch"></h1>
+      <p id="ci"></p>
+    </div>
+    <div class="tabs label" id="tabs" role="group" aria-label="Filter">
+      <button type="button" data-f="all" aria-pressed="true">All</button>
+      <button type="button" data-f="necklaces" aria-pressed="false">Necklaces</button>
+      <button type="button" data-f="pendants" aria-pressed="false">Pendants</button>
+      <button type="button" data-f="bracelets" aria-pressed="false">Bracelets</button>
+      <button type="button" data-f="earrings" aria-pressed="false">Earrings</button>
+    </div>
+  </section>
+  <div class="fbar" id="fbar" hidden></div>
+  <div id="list"></div>
+  <p class="note" id="nt">Images are renders of the final designs. Finished pieces may vary slightly.</p>
+</main>
+<div class="ck" id="ck" role="region" aria-label="Cookie preferences">
+  <p>We use analytics cookies, only with your permission, to understand how our website is used and to improve it. You can accept or decline them at any time. <a href="privacy.html#cookies">Privacy Policy</a></p>
+  <div class="row">
+    <button type="button" class="label dec">Decline</button>
+    <button type="button" class="label acc">Accept</button>
+  </div>
+</div>
+
+<footer>
+  <div class="mark"><img src="AZATA_logo_primary_black.svg" alt="AZATA"></div>
+  <div>
+    <h4 class="label">AZATA</h4>
+    <ul>
+      <li><a href="collection.html">Motif Collection</a></li>
+      <li><a href="index.html#story">About</a></li>
+      <li><a href="index.html#follow">The first to know</a></li>
+    </ul>
+  </div>
+  <div>
+    <h4 class="label">Contact</h4>
+    <ul>
+      <li><a href="https://www.instagram.com/azatajewelry" target="_blank" rel="noopener">Instagram @azatajewelry</a></li>
+      <li><a href="mailto:shay@azatajewelry.com">shay@azatajewelry.com</a></li>
+      <li>Barcelona, Spain</li>
+    </ul>
+  </div>
+  <div class="legal label">
+    <span>© 2026 AZATA</span>
+    <a href="privacy.html">Privacy Policy</a>
+    <button type="button" class="linkbtn" id="ck-open">Cookie settings</button>
+  </div>
+</footer>
+
+<script src="products.js"></script>
+<script src="common.js"></script>
+<script src="nav.js"></script>
+<script>
+(function(){
+  const q=new URLSearchParams(location.search).get('c'), cid=['all'].includes(q)?q:'motif', C=AZ.collections[cid], base='collection.html'+(cid==='motif'?'':'?c='+cid);
+  document.getElementById('ck2').textContent=C.kick; document.getElementById('ch').textContent=C.name; document.getElementById('ci').textContent=C.intro;
+  document.title=C.name+' — AZATA'; if(C.note)document.getElementById('nt').textContent=C.note; if(!C.tabs)document.getElementById('tabs').hidden=true;
+  const mine=AZ.products.filter(p=>cid==='all'?!AZ.collections[AZ.col(p)].hideInAll:AZ.col(p)===cid);
+  const list=document.getElementById('list');
+  /* one card per product × stone; plating swatches on each card swap the picture */
+  const sname=s=>s==='plain'?'':AZ.stones[s].name;
+  const href=(p,s,m)=>`product.html?p=${p.id}${s!=='plain'?'&s='+s:''}&c=${m}`;
+  const card=(p,s)=>{const m=p.defMetal||'r',st=sname(s);return `<article class="card" data-s="${s}" data-p="${p.id}"><a href="${href(p,s,m)}">
+      <div class="im"><img src="${AZ.img(p,s,m)}" alt="${p.name}${st?', '+st:''}, ${p.variant}" loading="lazy"></div></a>
+      <div class="tx"><a href="${href(p,s,m)}"><h3>${p.name}${st?' · '+st:''}</h3><p class="v">${p.variant}${cid==='all'?' · '+AZ.collections[AZ.col(p)].name.replace('The ',''):''}</p></a>
+      <div class="dots" role="group" aria-label="Plating">${AZ.metals.map(x=>`<button type="button" data-m="${x.id}" aria-label="${x.name}" aria-pressed="${x.id===m}" style="background:${x.sw}"></button>`).join('')}</div></div></article>`};
+  list.innerHTML=AZ.groups.filter(g=>mine.some(p=>p.group===g.id)).map(g=>`<section class="grp" data-g="${g.id}"><h2 class="label">${g.name} <span class="n"></span></h2><div class="cards">`+
+    mine.filter(p=>p.group===g.id).map(p=>[p.def,...p.stones.filter(s=>s!==p.def)].map(s=>card(p,s)).join('')).join('')+
+    `</div></section>`).join('')+(C.soon&&cid!=='all'?`<section class="grp"><h2 class="label">In design</h2><div class="cards"><article class="card soon"><div class="im"><div class="sin"><span class="label">Coming next</span><ul>${C.soon.map(s=>`<li>${s}</li>`).join('')}</ul><a class="label" href="index.html#follow">Be the first to know</a></div></div></article></div></section>`:'');
+  const setM=(c,m)=>{if(c.cyc&&!setM.auto)c.home=m;const p=AZ.byId(c.dataset.p),s=c.dataset.s;c.querySelector('img').src=AZ.img(p,s,m);c.querySelectorAll('a').forEach(a=>a.href=href(p,s,m));c.querySelectorAll('.dots button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m))};
+  list.addEventListener('click',e=>{const b=e.target.closest('.dots button');if(b)setM(b.closest('.card'),b.dataset.m)});
+  /* hover colour cycle (option B): the card runs through the three platings while the pointer is on it */
+  if(matchMedia('(hover:hover)').matches){
+    list.addEventListener('mouseover',e=>{const c=e.target.closest('.card[data-p]');if(!c||c.cyc)return;const p=AZ.byId(c.dataset.p),s=c.dataset.s;
+      const order=AZ.metals.map(m=>m.id);let start=(c.querySelector('.dots button[aria-pressed=true]')||{}).dataset?.m||order[0],i=order.indexOf(start);
+      order.forEach(m=>{(new Image()).src=AZ.img(p,s,m)});
+      c.cyc=setInterval(()=>{i=(i+1)%order.length;const im=c.querySelector('.im img');im.style.opacity=.15;setTimeout(()=>{setM.auto=1;setM(c,order[i]);setM.auto=0;im.style.opacity=1},180)},1100);c.home=start});
+    list.addEventListener('mouseout',e=>{const c=e.target.closest('.card[data-p]');if(!c||!c.cyc||c.contains(e.relatedTarget))return;clearInterval(c.cyc);c.cyc=null;setM(c,c.home);c.querySelector('.im img').style.opacity=1});
+  }
+  /* stone + plating filters */
+  const stonesHere=[...new Set(mine.flatMap(p=>p.stones))].filter(s=>s!=='plain');
+  const fb=document.getElementById('fbar');
+  if(stonesHere.length>1){fb.hidden=false;
+    fb.innerHTML=`<div class="fg"><span class="label">Plating</span>${AZ.metals.map(x=>`<button type="button" class="sw" data-gm="${x.id}" aria-label="${x.name}" title="${x.name}" style="background:${x.sw}"></button>`).join('')}</div>
+      <div class="fg"><span class="label">Stone</span><button type="button" class="chip" data-gs="all" aria-pressed="true">All</button>${stonesHere.map(s=>`<button type="button" class="chip" data-gs="${s}" aria-pressed="false"><i style="background:${AZ.stones[s].sw};background-size:cover"></i>${AZ.stones[s].name}</button>`).join('')}</div>`;
+    fb.addEventListener('click',e=>{const m=e.target.closest('[data-gm]'),s=e.target.closest('[data-gs]');
+      if(m){fb.querySelectorAll('[data-gm]').forEach(b=>b.setAttribute('aria-pressed',b===m));document.querySelectorAll('.card[data-p]').forEach(c=>setM(c,m.dataset.gm))}
+      if(s){stoneF=s.dataset.gs;fb.querySelectorAll('[data-gs]').forEach(b=>b.setAttribute('aria-pressed',b===s));refresh()}});}
+  let stoneF='all',catF='all';
+  const refresh=()=>{document.querySelectorAll('.grp[data-g]').forEach(sec=>{let n=0;sec.querySelectorAll('.card[data-s]').forEach(c=>{const ok=stoneF==='all'||c.dataset.s===stoneF||c.dataset.s==='mix'&&false;c.hidden=!ok;if(ok)n++});
+      sec.querySelector('.n').textContent='('+n+')';sec.style.display=(catF==='all'||sec.dataset.g===catF)&&n?'':'none'});};
+  const tabs=[...document.querySelectorAll('.tabs button')];
+  const apply=f=>{catF=f;tabs.forEach(t=>t.setAttribute('aria-pressed',t.dataset.f===f));refresh();
+    document.querySelectorAll('.grp:not([data-g])').forEach(s=>s.style.display=f==='all'?'':'none')};
+  refresh();
+  tabs.forEach(t=>t.addEventListener('click',()=>{apply(t.dataset.f);history.replaceState(null,'',t.dataset.f==='all'?base:base+'#'+t.dataset.f)}));
+  const h=location.hash.slice(1);if(['necklaces','pendants','bracelets','earrings'].includes(h))apply(h);
+  addEventListener('hashchange',()=>{const k=location.hash.slice(1);apply(['necklaces','pendants','bracelets','earrings'].includes(k)?k:'all')});
+})();
+</script>
+</body>
+</html>
