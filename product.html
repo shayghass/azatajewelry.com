@@ -286,7 +286,7 @@
     <h4 class="label">Contact</h4>
     <ul>
       <li><a href="https://www.instagram.com/azatajewelry" target="_blank" rel="noopener">Instagram @azatajewelry</a></li>
-      <li><a href="mailto:shay@azatajewelry.com">shay@azatajewelry.com</a></li>
+      <li><a href="mailto:info@azatajewelry.com">info@azatajewelry.com</a></li>
       <li>Barcelona, Spain</li>
     </ul>
   </div>
@@ -421,7 +421,7 @@
       $('dref').textContent=ref;$('dname').textContent=', '+name.split(' ')[0];
       $('dform').hidden=true;$('ddone').hidden=false;of.reset();
       try{if(window.gtag)gtag('event','reserve',{item_id:p.code})}catch(_){}
-    }catch(_){m.textContent='Something went wrong. Please try again, or write to shay@azatajewelry.com.'}finally{b.disabled=false}
+    }catch(_){m.textContent='Something went wrong. Please try again, or write to info@azatajewelry.com.'}finally{b.disabled=false}
   });
   const others=AZ.products.filter(x=>x.id!==p.id);
   const pick=[...others.filter(x=>AZ.col(x)===AZ.col(p)&&x.group!==p.group),...others.filter(x=>AZ.col(x)===AZ.col(p)),...others].filter((x,i,a)=>a.findIndex(y=>y.family===x.family)===i).slice(0,4);
