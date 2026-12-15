@@ -1,12 +1,12 @@
 /* AZATA — The Motif Collection: product data for collection.html and product.html.
-   Images: m_<code>_<stone>_<metal>.webp  (metal: r rose, y yellow, w white). */
+   Images: m_<code>_<stone>_<metal>.webp  (plating: r rose gold, y yellow gold, w rhodium). */
 window.AZ = {
   lead: 'Made to order · ready in 35–40 days',
   countries: ['Spain','Austria','Belgium','Bulgaria','Croatia','Cyprus','Czechia','Denmark','Estonia','Finland','France','Germany','Greece','Hungary','Ireland','Italy','Latvia','Lithuania','Luxembourg','Malta','Netherlands','Poland','Portugal','Romania','Slovakia','Slovenia','Sweden','United Kingdom','Switzerland','Norway','Other'],
   metals: [
-    {id: 'y', name: 'Yellow gold', sw: 'linear-gradient(135deg,#f6e3a8,#d4ad5c 55%,#a8813a)'},
-    {id: 'r', name: 'Rose gold',   sw: 'linear-gradient(135deg,#f6d2c4,#d99b84 55%,#a86a55)'},
-    {id: 'w', name: 'White gold',  sw: 'linear-gradient(135deg,#ffffff,#d6d8dc 55%,#a3a7ad)'}
+    {id: 'y', name: 'Yellow gold plated', sw: 'linear-gradient(135deg,#f6e3a8,#d4ad5c 55%,#a8813a)'},
+    {id: 'r', name: 'Rose gold plated', sw: 'linear-gradient(135deg,#f6d2c4,#d99b84 55%,#a86a55)'},
+    {id: 'w', name: 'Rhodium plated', sw: 'linear-gradient(135deg,#ffffff,#d6d8dc 55%,#a3a7ad)'}
   ],
   stones: {
     mix:   {name: 'Signature mix',   sw: 'conic-gradient(#111 0 20%,#5fb7c4 0 40%,#ece6dd 0 60%,#2747a8 0 80%,#1f7a55 0)'},

@@ -316,7 +316,7 @@
   document.querySelector('.panel .kick').textContent=COL.name;
   $('nm').textContent=p.name; $('vr').textContent=p.variant; $('ds').textContent=p.text;
   $('pr').textContent='Price on request'; $('ld').textContent=AZ.lead;
-  $('dt').innerHTML=p.details.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('');
+  $('dt').innerHTML=[['Metal','Sterling silver 925'],['Plating','Yellow gold, rose gold or rhodium']].concat(p.details).map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('');
   $('sib').innerHTML=AZ.siblings(p).map(g=>`<div class="opt"><div class="hd"><span class="label">${g.label}</span></div><div class="seg">`+
     g.opts.filter(o=>o.p).map(o=>`<a href="product.html?p=${o.p.id}" data-keep aria-current="${o.p.id===p.id}">${o.v}</a>`).join('')+`</div></div>`).join('');
   document.querySelectorAll('[data-keep]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();
