@@ -149,7 +149,8 @@
   .pop .fine a{text-decoration:underline}
   .pop .x{position:absolute;top:10px;right:12px;background:none;border:0;font:inherit;font-size:26px;line-height:1;cursor:pointer;color:var(--ink);width:44px;height:44px}
   .join button:focus-visible,.pop .x:focus-visible{outline:2px solid var(--magenta);outline-offset:2px}
-  @media (max-width:700px){.pop .card{grid-template-columns:1fr}.pop .ph{min-height:0;height:200px}.pop .tx{padding:32px 24px}}
+  @media (max-width:700px){.pop .card{grid-template-columns:1fr}.pop .ph{min-height:0;height:240px}.pop .ph img{object-fit:contain}.pop .tx{padding:28px 24px}}
+  .pop .ph{background:linear-gradient(#e1e1df,#dbdad8 50%,#d2d2d0)}
   /* cookie consent */
   .ck{position:fixed;left:16px;right:16px;bottom:16px;z-index:60;max-width:560px;background:var(--white);color:var(--ink);border:1px solid var(--light);box-shadow:0 8px 30px rgba(28,25,24,.12);padding:22px 24px;display:none}
   .ck.on{display:block}
@@ -180,8 +181,9 @@
     .split.single a{height:auto;aspect-ratio:4/5}
     .story{padding:80px var(--pad)}
     footer{grid-template-columns:1fr 1fr}
-    footer .mark{grid-column:1/-1}
-    .legal{flex-direction:column;gap:8px}
+    footer .mark{grid-column:1/-1;justify-self:center;text-align:center}
+    .legal{flex-direction:column;gap:10px;align-items:flex-start}
+    .legal .linkbtn{padding:0;text-align:left}
     .wait .shade{background:rgba(28,25,24,.62)}
   }
 
@@ -416,7 +418,7 @@
 
 <div class="pop" id="pop" role="dialog" aria-modal="true" aria-labelledby="pop-t">
   <div class="card">
-    <div class="ph"><img src="hero-mobile.jpg" alt=""></div>
+    <div class="ph"><img src="pop-earring.jpg" alt="Motif drop earring, yellow gold plated, turquoise and mother-of-pearl"></div>
     <div class="tx">
       <h2 class="display" id="pop-t">The first to know</h2>
       <p>Private previews, first pieces and launch dates, before anyone else.</p>
