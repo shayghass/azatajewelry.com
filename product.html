@@ -67,6 +67,7 @@
   .cta.ghost{background:none;color:var(--ink)}
   .cta.ghost:hover{background:var(--ink);color:var(--white)}
   .nopay{font-size:13px;color:var(--grey);margin-top:10px;text-align:center}
+  .gold18{font-size:13px;color:var(--grey);margin-top:6px;text-align:center}.gold18 a{color:var(--ink);border-bottom:1px solid currentColor}
   .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:22px;padding:0;list-style:none;counter-reset:s;color:var(--grey);font-size:10px}
   .steps li{counter-increment:s;border-top:1px solid var(--light);padding-top:8px}
   .steps li::before{content:"0" counter(s) " ";color:var(--ink)}
@@ -223,6 +224,7 @@
         <p class="lead label" id="ld"></p>
         <button type="button" class="cta label" id="reserve">Reserve this piece</button>
         <p class="nopay">No payment now. We reply with the price and details first.</p>
+        <p class="gold18">Also available in solid 18k gold. <a href="#" id="gold18">Ask us</a></p>
         <ol class="steps label"><li>Reserve</li><li>We confirm</li><li>Made for you</li><li>Delivered</li></ol>
       </div>
     </div>
@@ -397,6 +399,7 @@
     [...$('dsum').querySelectorAll('dd')].forEach((d,i)=>d.textContent=[AZ.metals.find(m=>m.id===metal).name,stonesTxt(),'35–40 days, made to order','On request, sent with our confirmation'][i]);
   };
   $('reserve').addEventListener('click',()=>{fillDlg();$('dform').hidden=false;$('ddone').hidden=true;dlg.showModal();});
+  $('gold18').addEventListener('click',e=>{e.preventDefault();$('reserve').click();const n=document.querySelector('#dlg textarea[name=note]');if(n&&!/18k/.test(n.value))n.value=('I would like this piece in solid 18k gold. '+n.value).trim();});
   if(q.get('reserve')==='1')addEventListener('load',()=>setTimeout(()=>$('reserve').click(),300));
   const close=()=>dlg.close(); $('dx').addEventListener('click',close);
   $('dclose').addEventListener('click',()=>{location.href='collection.html'});
